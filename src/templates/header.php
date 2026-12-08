@@ -1,0 +1,52 @@
+<?php
+/** @var array $site */
+/** @var array $profile */
+
+$pageTitle = $pageTitle ?? ($site['title'] ?? 'Олег Герман');
+$pageDescription = $pageDescription ?? ($site['description'] ?? '');
+$active = $active ?? '/';
+$lang = $site['lang'] ?? 'ru';
+$avatar = avatar_path($profile['avatar'] ?? null);
+?>
+<!DOCTYPE html>
+<html lang="<?= e($lang) ?>">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= e($pageTitle) ?></title>
+    <meta name="description" content="<?= e($pageDescription) ?>">
+    <?php if (!empty($site['url'])): ?>
+    <link rel="canonical" href="<?= e(rtrim($site['url'], '/') . ($_SERVER['REQUEST_URI'] ?? '/')) ?>">
+    <?php endif; ?>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="<?= e($pageTitle) ?>">
+    <meta property="og:description" content="<?= e($pageDescription) ?>">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/" aria-label="На главную">
+            <span class="brand-mark" aria-hidden="true"><?= e(initials($profile['name'] ?? 'Олег Герман')) ?></span>
+            <span class="brand-text">
+                <span class="brand-name"><?= e($profile['name'] ?? 'Олег Герман') ?></span>
+                <span class="brand-role"><?= e($profile['role'] ?? '') ?></span>
+            </span>
+        </a>
+
+        <nav class="nav" aria-label="Основная навигация">
+            <?php foreach ($site['nav'] ?? [] as $item): ?>
+                <?php $isActive = ($item['href'] ?? '') === $active; ?>
+                <a class="nav-link<?= $isActive ? ' is-active' : '' ?>" href="<?= e($item['href'] ?? '/') ?>">
+                    <?= e($item['title'] ?? '') ?>
+                </a>
+            <?php endforeach; ?>
+        </nav>
+    </div>
+</header>
+
+<main id="main">

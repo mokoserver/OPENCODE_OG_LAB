@@ -1,0 +1,71 @@
+# Сайт Олега Герман
+
+Личная страница инженера-разработчика. Лента из Telegram и YouTube, разработки, контакты.
+
+- Telegram: [@engeneer_13](https://t.me/engeneer_13) — «Engineer», разработки и оборудование
+- YouTube: [@german.chanel](https://www.youtube.com/@german.chanel) — «Олег German»
+
+## Быстрый старт
+
+```powershell
+# 1. Подтянуть свежий контент (нужен интернет)
+python scripts/build.py
+
+# 2. Запустить сайт локально
+php -S localhost:8080 -t site
+
+# 3. Открыть http://localhost:8080
+```
+
+Если порт 8080 занят, возьмите другой: `php -S localhost:8123 -t site`.
+
+Требования: PHP 8.0+ (проверено на 8.3, `mbstring` не обязателен), Python 3.10+ (проверено на 3.12).
+
+## Как это устроено
+
+```
+Telegram (t.me/s/…) ──┐
+                      ├─ python scripts/ ──> data/*.json ──> PHP-шаблоны ──> HTML
+YouTube RSS ──────────┘
+```
+
+- **Источники** настраиваются в `data/sources.json`.
+- **Синхронизация** складывает посты и видео в `data/posts.json` и `data/videos.json`.
+- **PHP** читает JSON и рендерит страницы. Базы нет — сайт можно переносить простым копированием.
+- **Кэш** сырых ответов — в `data/cache/` (в git не попадает).
+
+## Структура
+
+| Путь | Назначение |
+|---|---|
+| `AGENTS.md` | Протокол работы агента (читать первым) |
+| `memory/CONTEXT.md` | Снимок: кто, что, где остановились |
+| `memory/PREFERENCES.md` | Вкусы и правила Джонни |
+| `memory/LOG.md` | Лог работы по датам |
+| `docs/00-brief.md` | Бриф проекта |
+| `docs/01-brand.md` | Брендбук |
+| `docs/02-sitemap.md` | Структура сайта |
+| `docs/03-decisions.md` | Журнал решений (ADR) |
+| `site/` | Корень сайта (`index.php`, `blog.php`, `video.php`) |
+| `site/assets/` | CSS, JS, картинки, шрифты |
+| `src/lib/` | PHP-хелперы |
+| `src/templates/` | Общие шаблоны |
+| `data/` | JSON-данные сайта |
+| `scripts/` | Python-скрипты синхронизации |
+| `assets/` | Исходники медиа |
+
+## Страницы
+
+- `/` — главная: Олег, свежее, видео, ссылки
+- `/blog.php` — полная лента Telegram
+- `/video.php` — полная лента YouTube
+
+## Обновление контента
+
+```powershell
+python scripts/sync_telegram.py   # только Telegram
+python scripts/sync_youtube.py    # только YouTube
+python scripts/build.py           # всё сразу + отчёт
+```
+
+Скрипты не требуют зависимостей: `urllib`, `re`, `json`, `xml.etree` из стандартной библиотеки.

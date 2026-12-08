@@ -1,0 +1,17 @@
+# Кэш сырых ответов источников
+data/cache/
+
+# Локальные секреты
+.env
+*.local.json
+
+# Мусор ОС и редакторов
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# Временные файлы
+*.tmp
+*.log

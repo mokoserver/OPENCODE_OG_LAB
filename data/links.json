@@ -1,0 +1,65 @@
+{
+  "updated": "2026-12-08T00:00:00Z",
+  "items": [
+    {
+      "id": "telegram",
+      "title": "Telegram-канал",
+      "subtitle": "@engeneer_13 — разработки и оборудование",
+      "url": "https://t.me/engeneer_13",
+      "badge": "TG",
+      "accent": "telegram",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "telegram-chat",
+      "title": "Чат",
+      "subtitle": "Обсуждение в Telegram",
+      "url": "https://t.me/+pmiv1EmCotU1MGYy",
+      "badge": "TG",
+      "accent": "telegram",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "telegram-forum",
+      "title": "Форум",
+      "subtitle": "Вопросы и темы",
+      "url": "https://t.me/+D-Qjj1F6K-M4MTky",
+      "badge": "TG",
+      "accent": "telegram",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube",
+      "subtitle": "Олег German — видео",
+      "url": "https://www.youtube.com/@german.chanel",
+      "badge": "YT",
+      "accent": "youtube",
+      "featured": true,
+      "hidden": false
+    },
+    {
+      "id": "facebook",
+      "title": "Facebook",
+      "subtitle": "Группа — ссылку нужно уточнить",
+      "url": "https://www.facebook.com/groups/44588..",
+      "badge": "FB",
+      "accent": "facebook",
+      "featured": false,
+      "hidden": true
+    },
+    {
+      "id": "instagram",
+      "title": "Instagram",
+      "subtitle": "Ссылку нужно уточнить",
+      "url": "https://www.instagram.com/p/CXL4ZfrIY..",
+      "badge": "IG",
+      "accent": "instagram",
+      "featured": false,
+      "hidden": true
+    }
+  ]
+}

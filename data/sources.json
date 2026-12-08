@@ -1,0 +1,11 @@
+{
+  "telegram": {
+    "channel": "engeneer_13",
+    "limit": 60
+  },
+  "youtube": {
+    "handle": "@german.chanel",
+    "channel_id": "",
+    "limit": 30
+  }
+}
