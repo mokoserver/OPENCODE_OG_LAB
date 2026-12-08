@@ -15,3 +15,5 @@ desktop.ini
 # Временные файлы
 *.tmp
 *.log
+__pycache__/
+*.pyc
