@@ -45,5 +45,8 @@
 </footer>
 
 <script src="/assets/js/main.js" defer></script>
+<?php foreach (($extraJs ?? []) as $jsSrc): ?>
+<script src="<?= e($jsSrc) ?>" defer></script>
+<?php endforeach; ?>
 </body>
 </html>

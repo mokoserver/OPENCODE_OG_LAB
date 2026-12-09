@@ -10,6 +10,7 @@
     { "title": "О проекте", "href": "/#about" },
     { "title": "Блог", "href": "/blog.php" },
     { "title": "Видео", "href": "/video.php" },
+    { "title": "Брендбук", "href": "/brandbook.php" },
     { "title": "Связь", "href": "/#contacts" }
   ]
 }

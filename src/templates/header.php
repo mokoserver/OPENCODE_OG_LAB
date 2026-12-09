@@ -26,6 +26,9 @@ $avatar = avatar_path($profile['avatar'] ?? null);
     <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/style.css">
+    <?php foreach (($extraCss ?? []) as $cssHref): ?>
+    <link rel="stylesheet" href="<?= e($cssHref) ?>">
+    <?php endforeach; ?>
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
