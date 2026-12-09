@@ -9,9 +9,11 @@ $profile = data_load('profile');
 $links = data_load('links');
 $posts = data_load('posts');
 $videos = data_load('videos');
+$projects = data_load('projects');
 
 $postItems = $posts['items'] ?? [];
 $videoItems = $videos['items'] ?? [];
+$projectItems = $projects['items'] ?? [];
 $siteLinks = visible_links($links);
 
 $linkById = [];
@@ -25,6 +27,7 @@ $avatar = avatar_path($profile['avatar'] ?? null);
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
 $pageDescription = $site['description'] ?? '';
 $active = '/';
+$extraCss = ['/assets/css/projects.css'];
 
 require SRC_ROOT . '/templates/header.php';
 ?>
@@ -111,6 +114,41 @@ require SRC_ROOT . '/templates/header.php';
         </ul>
     </div>
 </section>
+
+<?php if (!empty($projectItems)): ?>
+<section class="section" id="works">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow mono">Портфолио</p>
+                <h2>Работы</h2>
+            </div>
+            <a class="section-link" href="/projects.php">Все работы <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="pr-grid pr-grid--home">
+            <?php foreach (array_slice($projectItems, 0, 4) as $i => $item): ?>
+                <?php $num = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT); ?>
+                <a class="pr-card pr-card--compact" href="<?= e($item['url'] ?? '#') ?>" target="_blank" rel="noopener">
+                    <div class="pr-card-media<?= empty($item['cover']) ? ' is-empty' : '' ?>">
+                        <?php if (!empty($item['cover'])): ?>
+                            <img src="<?= e($item['cover']) ?>" alt="" loading="lazy" decoding="async">
+                        <?php else: ?>
+                            <img src="/assets/img/logo-96.png" alt="" width="72" height="72">
+                        <?php endif; ?>
+                        <span class="pr-card-num mono"><?= $num ?></span>
+                        <span class="pr-card-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="pr-card-body">
+                        <p class="pr-card-meta mono"><?= e($item['category'] ?? '') ?> · <?= e($item['year'] ?? '') ?></p>
+                        <h3><?= e($item['title'] ?? '') ?></h3>
+                    </div>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 
 <section class="section" id="blog">
     <div class="container">

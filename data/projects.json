@@ -1,4 +1,89 @@
 {
-  "updated": null,
-  "items": []
+  "updated": "2026-12-09T00:00:00Z",
+  "items": [
+    {
+      "id": "gps-s70-s80",
+      "short_title": "GPS S70/80",
+      "title": "GPS есть на корабле s70/80",
+      "category": "Навигация",
+      "category_slug": "navigation",
+      "year": "2026",
+      "summary": "Разбор работы GPS на корабле s70/80: приёмник, подключение и проверка.",
+      "tags": ["GPS", "s70/80", "навигация"],
+      "cover": "https://i.ytimg.com/vi/C9GFqv7Bu7U/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=C9GFqv7Bu7U",
+      "source": "YouTube",
+      "featured": true
+    },
+    {
+      "id": "s80-s70-repair",
+      "short_title": "S80/70",
+      "title": "Ремонт после горе-ремонтников: кораблик s80/70",
+      "category": "Ремонт",
+      "category_slug": "repair",
+      "year": "2026",
+      "summary": "Разбираем последствия предыдущего ремонта и возвращаем корабль в работу.",
+      "tags": ["s80", "s70", "ремонт"],
+      "cover": "https://i.ytimg.com/vi/hoY5iJ_x4Zc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=hoY5iJ_x4Zc",
+      "source": "YouTube",
+      "featured": true
+    },
+    {
+      "id": "s75",
+      "short_title": "S75",
+      "title": "Ещё один кораблик S75",
+      "category": "Ремонт",
+      "category_slug": "repair",
+      "year": "2026",
+      "summary": "Диагностика и ремонт корабля серии S75 — не s80 и не s70.",
+      "tags": ["S75", "диагностика", "ремонт"],
+      "cover": "https://i.ytimg.com/vi/Rc8yPFKluwQ/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Rc8yPFKluwQ",
+      "source": "YouTube",
+      "featured": true
+    },
+    {
+      "id": "xb-rx40p",
+      "short_title": "XB-RX40P",
+      "title": "XB-RX40P-TXG7: нюансы работы с GPS",
+      "category": "Навигация",
+      "category_slug": "navigation",
+      "year": "2026",
+      "summary": "Настройка и типичные ошибки при работе с GPS на XB-RX40P-TXG7.",
+      "tags": ["XB-RX40P", "GPS", "радио"],
+      "cover": "https://i.ytimg.com/vi/O4CPNofU_w8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=O4CPNofU_w8",
+      "source": "YouTube",
+      "featured": false
+    },
+    {
+      "id": "s70-water",
+      "short_title": "S70: водоводы",
+      "title": "S70: доработка водоводов",
+      "category": "Модернизация",
+      "category_slug": "upgrade",
+      "year": "2026",
+      "summary": "Доработка водоводов на S70: что меняем и зачем.",
+      "tags": ["S70", "водоводы", "модернизация"],
+      "cover": "https://i.ytimg.com/vi/5KHQvmhykfM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=5KHQvmhykfM",
+      "source": "YouTube",
+      "featured": false
+    },
+    {
+      "id": "b5-43a",
+      "short_title": "Б5-43А",
+      "title": "Б5-43А: откуда пульсации",
+      "category": "Диагностика",
+      "category_slug": "diagnostics",
+      "year": "2026",
+      "summary": "Ищем источник пульсаций в блоке питания Б5-43А.",
+      "tags": ["Б5-43А", "питание", "диагностика"],
+      "cover": "https://i.ytimg.com/vi/tclN-kSnnpU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=tclN-kSnnpU",
+      "source": "YouTube",
+      "featured": false
+    }
+  ]
 }
