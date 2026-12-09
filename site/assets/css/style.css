@@ -135,17 +135,18 @@ a:hover {
 
 .brand-mark {
     flex: 0 0 auto;
+    display: block;
     width: 42px;
     height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), #2b6cb0);
-    color: #06121f;
-    font-family: var(--font-mono);
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .brand-text {

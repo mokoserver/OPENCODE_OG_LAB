@@ -22,4 +22,7 @@ if (!is_dir($srcRoot)) {
 
 define('SRC_ROOT', $srcRoot);
 
+// Корень публичных файлов: локально — site/, на хостинге — docroot.
+define('PUBLIC_ROOT', __DIR__);
+
 require SRC_ROOT . '/lib/data.php';

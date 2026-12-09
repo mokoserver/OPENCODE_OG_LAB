@@ -36,6 +36,7 @@
 - [x] Парсинг документов Telegram (PDF-карточка)
 - [x] Репозиторий на GitHub: `github.com/mokoserver/OPENCODE_OG_LAB` (ветка `master`)
 - [x] Деплой на хостинг: `https://og-lab.ru` (SFTP, Let's Encrypt до 09.03.2027)
+- [x] Логотип: круглый портрет с кольцом, favicon и аватар (`scripts/make_logo.py`)
 - [ ] Бриф и брендбук — уточнить у Джонни
 - [ ] Наполнение проектами/разработками
 

@@ -163,7 +163,9 @@ function avatar_path(?string $avatar): ?string
     }
 
     $relative = '/' . ltrim($avatar, '/');
-    return is_file(app_path('site' . $relative)) ? $relative : null;
+    $publicRoot = defined('PUBLIC_ROOT') ? PUBLIC_ROOT : app_path('site');
+
+    return is_file($publicRoot . $relative) ? $relative : null;
 }
 
 /** Инициалы для заглушки аватара. */

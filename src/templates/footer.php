@@ -9,7 +9,9 @@
     <div class="container footer-grid">
         <div class="footer-about">
             <div class="footer-brand">
-                <span class="brand-mark" aria-hidden="true"><?= e(initials($profile['name'] ?? 'Олег Герман')) ?></span>
+                <span class="brand-mark" aria-hidden="true">
+                    <img src="/assets/img/logo-96.png" alt="" width="42" height="42">
+                </span>
                 <div>
                     <div class="footer-name"><?= e($profile['name'] ?? 'Олег Герман') ?></div>
                     <div class="footer-role"><?= e($profile['role'] ?? '') ?></div>

@@ -22,7 +22,9 @@ $avatar = avatar_path($profile['avatar'] ?? null);
     <meta property="og:title" content="<?= e($pageTitle) ?>">
     <meta property="og:description" content="<?= e($pageDescription) ?>">
     <meta name="theme-color" content="#0d1117">
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <meta property="og:image" content="https://og-lab.ru/assets/img/logo-512.png">
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
@@ -31,7 +33,9 @@ $avatar = avatar_path($profile['avatar'] ?? null);
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="/" aria-label="На главную">
-            <span class="brand-mark" aria-hidden="true"><?= e(initials($profile['name'] ?? 'Олег Герман')) ?></span>
+            <span class="brand-mark" aria-hidden="true">
+                <img src="/assets/img/logo-96.png" alt="" width="42" height="42">
+            </span>
             <span class="brand-text">
                 <span class="brand-name"><?= e($profile['name'] ?? 'Олег Герман') ?></span>
                 <span class="brand-role"><?= e($profile['role'] ?? '') ?></span>
