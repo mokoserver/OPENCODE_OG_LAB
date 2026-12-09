@@ -2,6 +2,7 @@
 
 Личная страница инженера-разработчика. Лента из Telegram и YouTube, разработки, контакты.
 
+- Сайт: **https://og-lab.ru**
 - Telegram: [@engeneer_13](https://t.me/engeneer_13) — «Engineer», разработки и оборудование
 - YouTube: [@german.chanel](https://www.youtube.com/@german.chanel) — «Олег German»
 
@@ -69,3 +70,34 @@ python scripts/build.py           # всё сразу + отчёт
 ```
 
 Скрипты не требуют зависимостей: `urllib`, `re`, `json`, `xml.etree` из стандартной библиотеки.
+
+## Публикация на хостинг
+
+Сайт живёт на **https://og-lab.ru**. Параметры SFTP лежат в `.env` (ключи `MOKO_FTP_*`), в git он не попадает.
+
+```powershell
+# посмотреть, что уедет
+python scripts/deploy.py --dry-run
+
+# выгрузить
+python scripts/deploy.py
+```
+
+Раскладка на сервере:
+
+```
+<MOKO_FTP_PATH>/        ← docroot домена
+    index.php, blog.php, video.php, bootstrap.php, .htaccess
+    assets/…
+    src/…               ← PHP-библиотека и шаблоны
+    data/*.json         ← контент
+```
+
+Скрипт использует `paramiko` (`pip install paramiko`). Прямой доступ к `data/*.json` и `src/` закрыт через `.htaccess`.
+
+Типовой цикл обновления:
+
+```powershell
+python scripts/build.py     # свежие посты и видео
+python scripts/deploy.py    # выгрузка на сайт
+```

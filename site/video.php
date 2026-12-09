@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../src/lib/data.php';
+require __DIR__ . '/bootstrap.php';
 
 $site = data_load('site');
 $profile = data_load('profile');
@@ -16,7 +16,7 @@ $pageTitle = 'Видео — ' . ($site['title'] ?? 'Олег Герман');
 $pageDescription = 'Видео Олега Герман: разработки, оборудование, обзоры и процессы.';
 $active = '/video.php';
 
-require __DIR__ . '/../src/templates/header.php';
+require SRC_ROOT . '/templates/header.php';
 ?>
 
 <section class="page-head">
@@ -42,7 +42,7 @@ require __DIR__ . '/../src/templates/header.php';
         <?php if (!empty($videoItems)): ?>
             <div class="grid grid-videos">
                 <?php foreach ($videoItems as $video): ?>
-                    <?php require __DIR__ . '/../src/templates/video-card.php'; ?>
+                    <?php require SRC_ROOT . '/templates/video-card.php'; ?>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
@@ -53,4 +53,4 @@ require __DIR__ . '/../src/templates/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/templates/footer.php'; ?>
+<?php require SRC_ROOT . '/templates/footer.php'; ?>

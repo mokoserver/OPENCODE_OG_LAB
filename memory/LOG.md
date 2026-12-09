@@ -11,6 +11,13 @@
 >
 > Новые записи — сверху.
 
+## 2026-12-09 — Деплой на og-lab.ru
+
+- **Сделано:** написан `scripts/deploy.py` (SFTP через paramiko, читает `.env`). Сайт выгружен в `/home/shprotor/public_html/og-lab.ru` — 21 файл. Проверено: `https://og-lab.ru` и `www` отдают 200, главная/блог/видео работают, CSS и картинки грузятся, сертификат Let's Encrypt валиден (`*.og-lab.ru`). `data/*.json` и `src/` отдают 403.
+- **Решено:** раскладка `site/* → docroot`, `src/ → docroot/src`, `data/ → docroot/data`; путь к `src` определяется в `site/bootstrap.php`; деплой только по SFTP.
+- **Дальше:** обновлять контент связкой `python scripts/build.py` + `python scripts/deploy.py`.
+- **Заметки:** первый заход дал 500 на блоге и видео — карточки подключались по старому пути `../src`; исправлено на `SRC_ROOT`. Сертификат выпущен 9 декабря, действует до 9 марта 2027.
+
 ## 2026-12-09 — Публикация на GitHub
 
 - **Сделано:** локальный репозиторий связан с `https://github.com/mokoserver/OPENCODE_OG_LAB.git`, ветка `master` запушена. На GitHub 31 файл, кэш и `__pycache__` не попали.

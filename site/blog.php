@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../src/lib/data.php';
+require __DIR__ . '/bootstrap.php';
 
 $site = data_load('site');
 $profile = data_load('profile');
@@ -16,7 +16,7 @@ $pageTitle = 'Блог — ' . ($site['title'] ?? 'Олег Герман');
 $pageDescription = 'Лента Telegram-канала @engeneer_13: разработки, оборудование и материалы.';
 $active = '/blog.php';
 
-require __DIR__ . '/../src/templates/header.php';
+require SRC_ROOT . '/templates/header.php';
 ?>
 
 <section class="page-head">
@@ -43,7 +43,7 @@ require __DIR__ . '/../src/templates/header.php';
             <div class="grid grid-posts">
                 <?php foreach ($postItems as $post): ?>
                     <?php $full = true; ?>
-                    <?php require __DIR__ . '/../src/templates/post-card.php'; ?>
+                    <?php require SRC_ROOT . '/templates/post-card.php'; ?>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
@@ -54,4 +54,4 @@ require __DIR__ . '/../src/templates/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/templates/footer.php'; ?>
+<?php require SRC_ROOT . '/templates/footer.php'; ?>

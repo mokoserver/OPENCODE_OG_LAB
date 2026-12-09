@@ -55,6 +55,13 @@ php -S localhost:8080 -t site
 python scripts/build.py
 ```
 
+Выгрузка на боевой сайт (параметры в `.env`, только SFTP):
+
+```powershell
+python scripts/deploy.py --dry-run
+python scripts/deploy.py
+```
+
 ## Карта проекта
 
 Полная карта — в `README.md`. Кратко:

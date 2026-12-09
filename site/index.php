@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require __DIR__ . '/../src/lib/data.php';
+require __DIR__ . '/bootstrap.php';
 
 $site = data_load('site');
 $profile = data_load('profile');
@@ -26,7 +26,7 @@ $pageTitle = $site['title'] ?? 'Олег Герман — инженер-раз�
 $pageDescription = $site['description'] ?? '';
 $active = '/';
 
-require __DIR__ . '/../src/templates/header.php';
+require SRC_ROOT . '/templates/header.php';
 ?>
 
 <section class="hero">
@@ -127,7 +127,7 @@ require __DIR__ . '/../src/templates/header.php';
         <?php if (!empty($postItems)): ?>
             <div class="grid grid-posts">
                 <?php foreach (array_slice($postItems, 0, 6) as $post): ?>
-                    <?php require __DIR__ . '/../src/templates/post-card.php'; ?>
+                    <?php require SRC_ROOT . '/templates/post-card.php'; ?>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
@@ -151,7 +151,7 @@ require __DIR__ . '/../src/templates/header.php';
         <?php if (!empty($videoItems)): ?>
             <div class="grid grid-videos">
                 <?php foreach (array_slice($videoItems, 0, 4) as $video): ?>
-                    <?php require __DIR__ . '/../src/templates/video-card.php'; ?>
+                    <?php require SRC_ROOT . '/templates/video-card.php'; ?>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
@@ -184,4 +184,4 @@ require __DIR__ . '/../src/templates/header.php';
     </div>
 </section>
 
-<?php require __DIR__ . '/../src/templates/footer.php'; ?>
+<?php require SRC_ROOT . '/templates/footer.php'; ?>
