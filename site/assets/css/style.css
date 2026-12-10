@@ -712,6 +712,12 @@ a:hover {
     letter-spacing: 0.04em;
 }
 
+.link-badge svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
 .link-badge.badge-telegram {
     border: 1px solid rgba(42, 171, 238, 0.35);
     background: rgba(42, 171, 238, 0.14);
@@ -885,6 +891,32 @@ a:hover {
     height: 30px;
     border-radius: 8px;
     font-size: 10px;
+}
+
+.footer-link .link-badge svg {
+    width: 15px;
+    height: 15px;
+}
+
+.footer-meta-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.footer-brandbook {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    text-decoration: underline;
+    text-decoration-color: rgba(139, 152, 169, 0.45);
+    text-underline-offset: 3px;
+}
+
+.footer-brandbook:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
 }
 
 .footer-meta {

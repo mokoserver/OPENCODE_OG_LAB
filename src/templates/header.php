@@ -23,11 +23,11 @@ $avatar = avatar_path($profile['avatar'] ?? null);
     <meta property="og:description" content="<?= e($pageDescription) ?>">
     <meta name="theme-color" content="#0d1117">
     <meta property="og:image" content="https://og-lab.ru/assets/img/logo-512.png">
-    <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="64x64">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="icon" href="<?= e(asset_url('/assets/img/favicon.png')) ?>" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="<?= e(asset_url('/assets/img/apple-touch-icon.png')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/style.css')) ?>">
     <?php foreach (($extraCss ?? []) as $cssHref): ?>
-    <link rel="stylesheet" href="<?= e($cssHref) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url($cssHref)) ?>">
     <?php endforeach; ?>
 </head>
 <body>

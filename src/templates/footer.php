@@ -28,8 +28,15 @@
 
         <div class="footer-links">
             <?php foreach (visible_links($links) as $link): ?>
+                <?php $icon = social_icon($link['accent'] ?? ''); ?>
                 <a class="footer-link" href="<?= e($link['url'] ?? '#') ?>" target="_blank" rel="noopener">
-                    <span class="link-badge badge-<?= e($link['accent'] ?? 'default') ?>"><?= e($link['badge'] ?? '') ?></span>
+                    <span class="link-badge badge-<?= e($link['accent'] ?? 'default') ?>">
+                        <?php if ($icon !== ''): ?>
+                            <?= $icon ?>
+                        <?php else: ?>
+                            <?= e($link['badge'] ?? '') ?>
+                        <?php endif; ?>
+                    </span>
                     <?= e($link['title'] ?? '') ?>
                 </a>
             <?php endforeach; ?>
@@ -38,15 +45,18 @@
 
     <div class="container footer-meta">
         <span>© <?= date('Y') ?> <?= e($profile['name'] ?? 'Олег Герман') ?></span>
-        <?php if (!empty($posts['updated'])): ?>
-            <span class="mono">Лента обновлена: <?= e(ru_date($posts['updated'])) ?></span>
-        <?php endif; ?>
+        <div class="footer-meta-right">
+            <a class="footer-brandbook" href="/brandbook.php">Брендбук</a>
+            <?php if (!empty($posts['updated'])): ?>
+                <span class="mono">Лента обновлена: <?= e(ru_date($posts['updated'])) ?></span>
+            <?php endif; ?>
+        </div>
     </div>
 </footer>
 
-<script src="/assets/js/main.js" defer></script>
+<script src="<?= e(asset_url('/assets/js/main.js')) ?>" defer></script>
 <?php foreach (($extraJs ?? []) as $jsSrc): ?>
-<script src="<?= e($jsSrc) ?>" defer></script>
+<script src="<?= e(asset_url($jsSrc)) ?>" defer></script>
 <?php endforeach; ?>
 </body>
 </html>

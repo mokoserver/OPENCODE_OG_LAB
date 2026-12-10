@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-08T00:00:00Z",
+  "updated": "2026-12-10T00:00:00Z",
   "items": [
     {
       "id": "telegram",
       "title": "Telegram-канал",
-      "subtitle": "@engeneer_13 — разработки и оборудование",
+      "subtitle": "@engeneer_13",
       "url": "https://t.me/engeneer_13",
       "badge": "TG",
       "accent": "telegram",
@@ -12,19 +12,9 @@
       "hidden": false
     },
     {
-      "id": "telegram-chat",
-      "title": "Чат",
-      "subtitle": "Обсуждение в Telegram",
-      "url": "https://t.me/+pmiv1EmCotU1MGYy",
-      "badge": "TG",
-      "accent": "telegram",
-      "featured": true,
-      "hidden": false
-    },
-    {
-      "id": "telegram-forum",
-      "title": "Форум",
-      "subtitle": "Вопросы и темы",
+      "id": "telegram-group",
+      "title": "Телеграм-группа",
+      "subtitle": "Обсуждения и вопросы",
       "url": "https://t.me/+D-Qjj1F6K-M4MTky",
       "badge": "TG",
       "accent": "telegram",

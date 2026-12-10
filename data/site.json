@@ -8,10 +8,8 @@
   "nav": [
     { "title": "Главная", "href": "/" },
     { "title": "О проекте", "href": "/#about" },
-    { "title": "Работы", "href": "/projects.php" },
     { "title": "Блог", "href": "/blog.php" },
     { "title": "Видео", "href": "/video.php" },
-    { "title": "Брендбук", "href": "/brandbook.php" },
     { "title": "Связь", "href": "/#contacts" }
   ]
 }

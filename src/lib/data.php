@@ -14,6 +14,20 @@ function app_path(string $path = ''): string
 }
 
 /**
+ * URL ассета с версией по времени изменения файла.
+ * Сбрасывает кеш браузера после каждой выгрузки.
+ */
+function asset_url(string $path): string
+{
+    $path = '/' . ltrim($path, '/');
+    $publicRoot = defined('PUBLIC_ROOT') ? PUBLIC_ROOT : app_path('site');
+    $file = $publicRoot . $path;
+    $version = is_file($file) ? filemtime($file) : time();
+
+    return $path . '?v=' . $version;
+}
+
+/**
  * Читает JSON-файл из data/ и возвращает массив.
  * Отсутствующий или битый файл даёт пустой массив — сайт не падает.
  */
@@ -186,4 +200,16 @@ function visible_links(array $links): array
         $links['items'] ?? [],
         static fn (array $item): bool => empty($item['hidden'])
     ));
+}
+
+/**
+ * Иконка соцсети по полю accent. Возвращает безопасный inline-SVG.
+ */
+function social_icon(string $network): string
+{
+    return match ($network) {
+        'telegram' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>',
+        'youtube' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.4 4.8 2.6-4.8 2.6V9.4Z" fill="currentColor" stroke="none"/></svg>',
+        default => '',
+    };
 }
