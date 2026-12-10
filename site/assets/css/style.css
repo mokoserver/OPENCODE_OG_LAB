@@ -1242,7 +1242,7 @@ a:hover {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 0.8fr 1.1fr 0.8fr;
+    grid-template-columns: 1.5fr 0.8fr 1.1fr;
     gap: 40px;
     padding-bottom: 32px;
 }
@@ -1267,12 +1267,6 @@ a:hover {
     max-width: 42ch;
     color: var(--text);
     font-size: 14px;
-}
-
-.footer-note--muted {
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 13px;
 }
 
 .footer-col {

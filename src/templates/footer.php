@@ -18,7 +18,6 @@
                 </div>
             </div>
             <p class="footer-note"><?= e($site['description'] ?? $site['footer_note'] ?? '') ?></p>
-            <p class="footer-note footer-note--muted"><?= e($site['footer_note'] ?? '') ?></p>
         </div>
 
         <nav class="footer-col" aria-label="Навигация в подвале">
@@ -48,14 +47,6 @@
                     </span>
                 </a>
             <?php endforeach; ?>
-        </div>
-
-        <div class="footer-col">
-            <p class="footer-col-title mono">Сервис</p>
-            <a href="/contacts.php">Контакты</a>
-            <a href="/blog.php">Все новости</a>
-            <a href="/video.php">Все видео</a>
-            <a href="/brandbook.php">Брендбук</a>
         </div>
     </div>
 
