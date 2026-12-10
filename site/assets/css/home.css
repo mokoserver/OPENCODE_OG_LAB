@@ -78,7 +78,7 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 16px 18px 0;
+    padding: 16px 18px;
     overflow: hidden;
     border: 1px solid rgba(217, 164, 65, 0.45);
     border-radius: 14px;
@@ -213,18 +213,34 @@
     line-height: 1.4;
 }
 
-.rf-edge {
+.rf-parts {
     position: relative;
     z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 8px 2px;
+    border-top: 1px dashed rgba(217, 164, 65, 0.3);
+}
+
+.rf-part {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: rgba(238, 244, 251, 0.62);
+}
+
+.rf-part svg {
     display: block;
-    height: 13px;
-    margin: 2px -18px 0;
-    border-top: 1px solid rgba(217, 164, 65, 0.5);
-    background: repeating-linear-gradient(
-        90deg,
-        #d9a441 0 11px,
-        rgba(217, 164, 65, 0.14) 11px 17px
-    );
+    width: auto;
+    height: 34px;
+}
+
+.rf-part > span {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
 }
 
 .feed-panel[hidden] {

@@ -61,6 +61,7 @@ $avatar = avatar_path($profile['avatar'] ?? null);
                 $socialLabel = match ($link['id'] ?? '') {
                     'telegram' => 'Канал',
                     'telegram-group' => 'Группа',
+                    'youtube' => 'YouTube',
                     default => '',
                 };
                 ?>
