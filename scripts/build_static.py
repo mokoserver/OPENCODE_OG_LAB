@@ -105,6 +105,10 @@ def main() -> int:
             '<link rel="canonical" href="https://og-lab.ru/">',
             canonical,
         )
+        html = html.replace(
+            '<meta property="og:url" content="https://og-lab.ru/">',
+            f'<meta property="og:url" content="https://og-lab.ru/{route}">',
+        )
         target = DIST / route / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")

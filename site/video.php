@@ -12,9 +12,10 @@ $videos = data_load('videos');
 
 $videoItems = long_videos($videos['items'] ?? []);
 
-$pageTitle = 'Видео — ' . ($site['title'] ?? 'Олег Герман');
+$pageTitle = 'Видео — ' . ($profile['name'] ?? 'Олег Герман');
 $pageDescription = 'Длинные видео Олега Герман без Shorts: разработки, оборудование, обзоры и процессы.';
 $active = '/#feed';
+$jsonLdExtra = seo_video_list($videoItems);
 
 require SRC_ROOT . '/templates/header.php';
 ?>

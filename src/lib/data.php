@@ -243,3 +243,61 @@ function long_videos(array $items): array
 {
     return array_values(array_filter($items, static fn (array $v): bool => !is_short_video($v)));
 }
+
+/** Узлы schema.org для списка видео (SEO). */
+function seo_video_list(array $videos, int $limit = 10, string $name = 'Видео'): array
+{
+    $items = [];
+    foreach (array_slice($videos, 0, $limit) as $index => $video) {
+        $node = [
+            '@type' => 'VideoObject',
+            'name' => $video['title'] ?? 'Без названия',
+            'description' => short_text((string) ($video['description'] ?? ''), 200),
+            'contentUrl' => $video['url'] ?? '',
+            'thumbnailUrl' => [$video['thumbnail'] ?? ''],
+        ];
+        if (!empty($video['date'])) {
+            $node['uploadDate'] = $video['date'];
+        }
+        $items[] = [
+            '@type' => 'ListItem',
+            'position' => $index + 1,
+            'item' => $node,
+        ];
+    }
+
+    return [[
+        '@type' => 'ItemList',
+        'name' => $name,
+        'itemListElement' => $items,
+    ]];
+}
+
+/** Узлы schema.org для блога (SEO). */
+function seo_blog(array $posts, string $authorName, int $limit = 10): array
+{
+    $items = [];
+    foreach (array_slice($posts, 0, $limit) as $post) {
+        $headline = short_text((string) ($post['text'] ?? ''), 90);
+        if ($headline === '') {
+            $headline = 'Фото и материалы из канала';
+        }
+        $node = [
+            '@type' => 'BlogPosting',
+            'headline' => $headline,
+            'url' => $post['url'] ?? '',
+            'author' => ['@type' => 'Person', 'name' => $authorName],
+        ];
+        if (!empty($post['date'])) {
+            $node['datePublished'] = $post['date'];
+        }
+        $items[] = $node;
+    }
+
+    return [[
+        '@type' => 'Blog',
+        'name' => 'Блог — ' . $authorName,
+        'url' => 'https://og-lab.ru/blog/',
+        'blogPost' => $items,
+    ]];
+}

@@ -162,7 +162,7 @@ require SRC_ROOT . '/templates/header.php';
                     >
                         <div class="pr-card-media<?= empty($item['cover']) ? ' is-empty' : '' ?>">
                             <?php if (!empty($item['cover'])): ?>
-                                <img src="<?= e($item['cover']) ?>" alt="" loading="lazy" decoding="async">
+                                <img src="<?= e($item['cover']) ?>" alt="<?= e($item['title'] ?? 'Работа Олега Германа') ?>" loading="lazy" decoding="async">
                             <?php else: ?>
                                 <img src="/assets/img/logo-96.png" alt="" width="88" height="88">
                             <?php endif; ?>

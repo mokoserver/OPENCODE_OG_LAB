@@ -7,7 +7,7 @@ $views = $video['views'] ?? '';
 <article class="card video-card load-more-item" data-reveal>
     <a class="video-media" href="<?= e($video['url'] ?? '#') ?>" target="_blank" rel="noopener">
         <?php if (!empty($video['thumbnail'])): ?>
-            <img src="<?= e($video['thumbnail']) ?>" alt="" loading="lazy" decoding="async">
+            <img src="<?= e($video['thumbnail']) ?>" alt="<?= e($video['title'] ?? 'Видео Олега Германа') ?>" loading="lazy" decoding="async">
         <?php endif; ?>
         <span class="play-badge" aria-hidden="true">▶</span>
         <?php if ($duration !== ''): ?>

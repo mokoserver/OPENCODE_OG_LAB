@@ -11,9 +11,10 @@ $posts = data_load('posts');
 
 $postItems = $posts['items'] ?? [];
 
-$pageTitle = 'Блог — ' . ($site['title'] ?? 'Олег Герман');
+$pageTitle = 'Блог — ' . ($profile['name'] ?? 'Олег Герман');
 $pageDescription = 'Лента Telegram-канала @engeneer_13: разработки, оборудование, фото и материалы.';
 $active = '/#feed';
+$jsonLdExtra = seo_blog($postItems, $profile['name'] ?? 'Олег Герман');
 
 require SRC_ROOT . '/templates/header.php';
 ?>

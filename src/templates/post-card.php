@@ -53,7 +53,7 @@ $hasVideo = !empty($post['has_video']);
                     rel="noopener"
                     aria-label="Открыть пост в Telegram"
                 >
-                    <img src="<?= e($photo) ?>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                    <img src="<?= e($photo) ?>" alt="<?= e(short_text($text !== '' ? $text : 'Фото из Telegram-канала Engineer', 90)) ?>" loading="lazy" decoding="async" referrerpolicy="no-referrer">
                     <?php if ($index === 0 && $hasVideo): ?>
                         <span class="play-badge" aria-hidden="true">▶</span>
                     <?php endif; ?>

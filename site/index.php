@@ -18,6 +18,7 @@ $feedMode = 'video';
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
 $pageDescription = $site['description'] ?? '';
 $active = '/';
+$jsonLdExtra = seo_video_list($longVideos, 10, 'Видео Олега Германа');
 $extraCss = ['/assets/css/home.css'];
 $extraJs = ['/assets/js/pcb.js', '/assets/js/home.js'];
 
