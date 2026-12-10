@@ -33,7 +33,7 @@
 
 .hero-narrow {
     position: relative;
-    max-width: 860px;
+    max-width: 1180px;
     margin: 0 auto;
     text-align: center;
 }
@@ -65,9 +65,9 @@
 
 .hero-switch {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
+    grid-template-columns: 1.3fr 1fr 1fr;
     gap: 12px;
-    max-width: 880px;
+    max-width: none;
     margin: 0 auto;
     text-align: left;
 }
