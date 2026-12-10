@@ -13,13 +13,6 @@ $videos = data_load('videos');
 $longVideos = long_videos($videos['items'] ?? []);
 $siteLinks = visible_links($links);
 
-$linkById = [];
-foreach ($links['items'] ?? [] as $item) {
-    $linkById[$item['id'] ?? ''] = $item;
-}
-
-$telegramUrl = $linkById['telegram']['url'] ?? 'https://t.me/engeneer_13';
-$youtubeUrl = $linkById['youtube']['url'] ?? 'https://www.youtube.com/@german.chanel';
 $avatar = avatar_path($profile['avatar'] ?? null);
 
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
@@ -78,16 +71,6 @@ $feedVideos = $_feedPage['items'];
 ?>
 <section class="section feed-section" id="feed">
     <div class="container">
-        <div class="section-head">
-            <div>
-                <p class="eyebrow mono">Поток · YouTube без Shorts</p>
-                <h2>Видео с описанием</h2>
-            </div>
-            <p class="feed-hint mono">
-                <?= e($_feedPage['total']) ?> видео · страница <?= e($_feedPage['page']) ?> из <?= e($_feedPage['totalPages']) ?>
-            </p>
-        </div>
-
         <?php if (!empty($feedVideos)): ?>
             <div class="grid grid-videos grid-videos--home">
                 <?php foreach ($feedVideos as $video): ?>
@@ -105,12 +88,6 @@ $feedVideos = $_feedPage['items'];
         <?php else: ?>
             <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
         <?php endif; ?>
-
-        <p class="feed-more">
-            <a href="<?= e($youtubeUrl) ?>" target="_blank" rel="noopener">Канал на YouTube <span aria-hidden="true">↗</span></a>
-            · <a href="/video.php">Все видео</a>
-            · <a href="/blog.php">Новости из Telegram</a>
-        </p>
     </div>
 </section>
 
