@@ -11,9 +11,11 @@ $posts = data_load('posts');
 $videos = data_load('videos');
 
 $longVideos = long_videos($videos['items'] ?? []);
-$siteLinks = visible_links($links);
+$allPosts = $posts['items'] ?? [];
 
-$avatar = avatar_path($profile['avatar'] ?? null);
+$videoFeed = paginate_items($longVideos, (int) ($_GET['video_page'] ?? 1), 6);
+$blogFeed = paginate_items($allPosts, (int) ($_GET['blog_page'] ?? 1), 5);
+$feedMode = isset($_GET['blog_page']) ? 'blog' : 'video';
 
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
 $pageDescription = $site['description'] ?? '';
@@ -26,68 +28,111 @@ require SRC_ROOT . '/templates/header.php';
 
 <section class="hero hero--pcb">
     <canvas id="pcb-canvas" aria-hidden="true"></canvas>
-    <div class="container hero-grid">
-        <div class="hero-copy">
-            <p class="eyebrow mono">Олег Герман · инженер-разработчик</p>
-            <h1 class="hero-title">Инженерия,<br>которую видно</h1>
-            <p class="hero-tagline"><?= e($profile['tagline'] ?? '') ?></p>
-            <p class="hero-bio"><?= e($profile['bio'] ?? '') ?></p>
-        </div>
+    <div class="container hero-narrow">
+        <h1 class="visually-hidden">Олег Герман — инженер-разработчик</h1>
 
-        <aside class="hero-board-wrap">
-            <div class="hero-board" id="hero-board">
-                <span class="board-silkscreen board-silkscreen--tl mono">OG-LAB · REV 2.1</span>
-                <span class="board-silkscreen board-silkscreen--br mono">12V ⎓</span>
-                <span class="board-silkscreen board-silkscreen--bl mono">J1 · «Engineer»</span>
-
-                <button class="board-node" type="button" style="--x:12%;--y:18%" data-readout="GPS · приёмник · антенна на крыше" aria-label="Узел GPS">GPS</button>
-                <button class="board-node" type="button" style="--x:84%;--y:22%" data-readout="12V · питание платы · стабилизатор" aria-label="Узел питания 12 вольт">12V</button>
-                <button class="board-node" type="button" style="--x:10%;--y:78%" data-readout="TX/RX · связь с модулем · 115200" aria-label="Узел связи">TX</button>
-                <button class="board-node" type="button" style="--x:86%;--y:76%" data-readout="S70/80 · кораблик · ходовые испытания" aria-label="Узел S70">S70</button>
-
-                <div class="chip" aria-hidden="true">
-                    <span class="chip-pins chip-pins--left"></span>
-                    <span class="chip-pins chip-pins--right"></span>
-                    <span class="chip-dot"></span>
-                    <span class="chip-body">
-                        <?php if ($avatar !== null): ?>
-                            <img src="<?= e($avatar) ?>" alt="<?= e($profile['name'] ?? 'Олег Герман') ?>" width="320" height="320">
-                        <?php else: ?>
-                            <span class="chip-fallback"><?= e(initials($profile['name'] ?? 'Олег Герман')) ?></span>
-                        <?php endif; ?>
+        <div class="hero-switch" role="group" aria-label="Что показать в ленте">
+            <button
+                class="hero-switch-btn hero-switch-btn--rf is-active"
+                type="button"
+                data-feed-switch="video"
+                aria-pressed="<?= $feedMode === 'video' ? 'true' : 'false' ?>"
+            >
+                <span class="rf-top">
+                    <span class="rf-silkscreen mono">RF-01 · СВЧ</span>
+                    <span class="rf-led" aria-hidden="true"></span>
+                </span>
+                <span class="rf-main">
+                    <span class="rf-icon badge-youtube"><?= social_icon('youtube') ?></span>
+                    <span class="hero-switch-body">
+                        <strong>Видео</strong>
+                        <span><?= e(count($longVideos)) ?> длинных роликов с описанием</span>
                     </span>
-                    <span class="chip-label mono">GERMAN · DEV</span>
-                </div>
+                </span>
+                <span class="rf-edge" aria-hidden="true"></span>
+            </button>
 
-                <p class="board-readout mono" data-readout-line role="status">Наведите курсор на плату — узлы кликабельны</p>
-            </div>
-        </aside>
+            <button
+                class="hero-switch-btn hero-switch-btn--blog<?= $feedMode === 'blog' ? ' is-active' : '' ?>"
+                type="button"
+                data-feed-switch="blog"
+                aria-pressed="<?= $feedMode === 'blog' ? 'true' : 'false' ?>"
+            >
+                <span class="rf-top">
+                    <span class="rf-silkscreen mono">MOD-02 · LOG</span>
+                    <span class="rf-led" aria-hidden="true"></span>
+                </span>
+                <span class="rf-main">
+                    <span class="rf-icon badge-telegram"><?= social_icon('telegram') ?></span>
+                    <span class="hero-switch-body">
+                        <strong>Блог</strong>
+                        <span><?= e(count($allPosts)) ?> записей из Telegram</span>
+                    </span>
+                </span>
+                <span class="rf-edge" aria-hidden="true"></span>
+            </button>
+        </div>
     </div>
 </section>
 
-<?php
-$_feedPage = paginate_items($longVideos, (int) ($_GET['page'] ?? 1), 6);
-$feedVideos = $_feedPage['items'];
-?>
 <section class="section feed-section" id="feed">
     <div class="container">
-        <?php if (!empty($feedVideos)): ?>
-            <div class="grid grid-videos grid-videos--home">
-                <?php foreach ($feedVideos as $video): ?>
-                    <?php require SRC_ROOT . '/templates/video-card.php'; ?>
-                <?php endforeach; ?>
-            </div>
+        <div class="feed-switch-mini" role="group" aria-label="Что показать в ленте">
+            <button
+                class="feed-switch-btn<?= $feedMode === 'video' ? ' is-active' : '' ?>"
+                type="button"
+                data-feed-switch="video"
+                aria-pressed="<?= $feedMode === 'video' ? 'true' : 'false' ?>"
+            >Видео</button>
+            <button
+                class="feed-switch-btn<?= $feedMode === 'blog' ? ' is-active' : '' ?>"
+                type="button"
+                data-feed-switch="blog"
+                aria-pressed="<?= $feedMode === 'blog' ? 'true' : 'false' ?>"
+            >Блог</button>
+        </div>
 
-            <?php
-            $paginationBase = '/';
-            $currentPage = $_feedPage['page'];
-            $totalPages = $_feedPage['totalPages'];
-            $paginationAnchor = '#feed';
-            require SRC_ROOT . '/templates/pagination.php';
-            ?>
-        <?php else: ?>
-            <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
-        <?php endif; ?>
+        <div class="feed-panel" data-feed-panel="video"<?= $feedMode === 'video' ? '' : ' hidden' ?>>
+            <?php if (!empty($videoFeed['items'])): ?>
+                <div class="grid grid-videos grid-videos--home">
+                    <?php foreach ($videoFeed['items'] as $video): ?>
+                        <?php require SRC_ROOT . '/templates/video-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+
+                <?php
+                $paginationBase = '/';
+                $paginationParam = 'video_page';
+                $currentPage = $videoFeed['page'];
+                $totalPages = $videoFeed['totalPages'];
+                $paginationAnchor = '#feed';
+                require SRC_ROOT . '/templates/pagination.php';
+                ?>
+            <?php else: ?>
+                <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
+            <?php endif; ?>
+        </div>
+
+        <div class="feed-panel" data-feed-panel="blog"<?= $feedMode === 'blog' ? '' : ' hidden' ?>>
+            <?php if (!empty($blogFeed['items'])): ?>
+                <div class="tg-feed tg-feed-wrap">
+                    <?php foreach ($blogFeed['items'] as $post): ?>
+                        <?php require SRC_ROOT . '/templates/post-card.php'; ?>
+                    <?php endforeach; ?>
+                </div>
+
+                <?php
+                $paginationBase = '/';
+                $paginationParam = 'blog_page';
+                $currentPage = $blogFeed['page'];
+                $totalPages = $blogFeed['totalPages'];
+                $paginationAnchor = '#feed';
+                require SRC_ROOT . '/templates/pagination.php';
+                ?>
+            <?php else: ?>
+                <p class="empty">Лента пока пуста. Запустите <code>python scripts/build.py</code>.</p>
+            <?php endif; ?>
+        </div>
     </div>
 </section>
 

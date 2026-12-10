@@ -3,11 +3,12 @@
 /** @var int $currentPage */
 /** @var int $totalPages */
 /** @var string $paginationAnchor */
+/** @var string $paginationParam */
 
 if (($totalPages ?? 1) > 1):
-    $makeUrl = static function (int $page) use ($paginationBase, $paginationAnchor): string {
+    $makeUrl = static function (int $page) use ($paginationBase, $paginationAnchor, $paginationParam): string {
         $separator = str_contains($paginationBase, '?') ? '&' : '?';
-        return $paginationBase . $separator . 'page=' . $page . ($paginationAnchor ?? '');
+        return $paginationBase . $separator . urlencode($paginationParam ?? 'page') . '=' . $page . ($paginationAnchor ?? '');
     };
 
     $pages = [];

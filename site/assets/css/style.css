@@ -783,6 +783,7 @@ a:hover {
 
 .tg-feed-wrap {
     max-width: 780px;
+    margin-inline: auto;
 }
 
 .tg-feed {
