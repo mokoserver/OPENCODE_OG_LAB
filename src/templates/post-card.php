@@ -6,7 +6,7 @@ $documents = $post['documents'] ?? [];
 $photoCount = count($photos);
 $hasVideo = !empty($post['has_video']);
 ?>
-<article class="tg-post">
+<article class="tg-post load-more-item">
     <header class="tg-post-head">
         <img class="tg-post-avatar" src="/assets/img/logo-96.png" alt="" width="44" height="44">
         <div class="tg-post-author">

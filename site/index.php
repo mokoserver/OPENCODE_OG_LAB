@@ -13,9 +13,7 @@ $videos = data_load('videos');
 $longVideos = long_videos($videos['items'] ?? []);
 $allPosts = $posts['items'] ?? [];
 
-$videoFeed = paginate_items($longVideos, (int) ($_GET['video_page'] ?? 1), 12);
-$blogFeed = paginate_items($allPosts, (int) ($_GET['blog_page'] ?? 1), 10);
-$feedMode = isset($_GET['blog_page']) ? 'blog' : 'video';
+$feedMode = 'video';
 
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
 $pageDescription = $site['description'] ?? '';
@@ -78,20 +76,17 @@ require SRC_ROOT . '/templates/header.php';
 <section class="section feed-section" id="feed">
     <div class="container">
         <div class="feed-panel" data-feed-panel="video"<?= $feedMode === 'video' ? '' : ' hidden' ?>>
-            <?php if (!empty($videoFeed['items'])): ?>
-                <div class="grid grid-videos grid-videos--home">
-                    <?php foreach ($videoFeed['items'] as $video): ?>
+            <?php if (!empty($longVideos)): ?>
+                <div class="grid grid-videos grid-videos--home" id="home-video-feed">
+                    <?php foreach ($longVideos as $video): ?>
                         <?php require SRC_ROOT . '/templates/video-card.php'; ?>
                     <?php endforeach; ?>
                 </div>
 
                 <?php
-                $paginationBase = '/';
-                $paginationParam = 'video_page';
-                $currentPage = $videoFeed['page'];
-                $totalPages = $videoFeed['totalPages'];
-                $paginationAnchor = '#feed';
-                require SRC_ROOT . '/templates/pagination.php';
+                $loadMoreTarget = 'home-video-feed';
+                $loadMoreBatch = 12;
+                require SRC_ROOT . '/templates/load-more.php';
                 ?>
             <?php else: ?>
                 <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
@@ -99,20 +94,17 @@ require SRC_ROOT . '/templates/header.php';
         </div>
 
         <div class="feed-panel" data-feed-panel="blog"<?= $feedMode === 'blog' ? '' : ' hidden' ?>>
-            <?php if (!empty($blogFeed['items'])): ?>
-                <div class="tg-feed tg-feed-wrap">
-                    <?php foreach ($blogFeed['items'] as $post): ?>
+            <?php if (!empty($allPosts)): ?>
+                <div class="tg-feed tg-feed-wrap" id="home-blog-feed">
+                    <?php foreach ($allPosts as $post): ?>
                         <?php require SRC_ROOT . '/templates/post-card.php'; ?>
                     <?php endforeach; ?>
                 </div>
 
                 <?php
-                $paginationBase = '/';
-                $paginationParam = 'blog_page';
-                $currentPage = $blogFeed['page'];
-                $totalPages = $blogFeed['totalPages'];
-                $paginationAnchor = '#feed';
-                require SRC_ROOT . '/templates/pagination.php';
+                $loadMoreTarget = 'home-blog-feed';
+                $loadMoreBatch = 10;
+                require SRC_ROOT . '/templates/load-more.php';
                 ?>
             <?php else: ?>
                 <p class="empty">Лента пока пуста. Запустите <code>python scripts/build.py</code>.</p>

@@ -4,7 +4,7 @@ $duration = $video['duration'] ?? '';
 $publishedText = $video['published_text'] ?? '';
 $views = $video['views'] ?? '';
 ?>
-<article class="card video-card" data-reveal>
+<article class="card video-card load-more-item" data-reveal>
     <a class="video-media" href="<?= e($video['url'] ?? '#') ?>" target="_blank" rel="noopener">
         <?php if (!empty($video['thumbnail'])): ?>
             <img src="<?= e($video['thumbnail']) ?>" alt="" loading="lazy" decoding="async">

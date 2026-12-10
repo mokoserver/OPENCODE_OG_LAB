@@ -59,4 +59,38 @@
             { once: true }
         );
     });
+
+    /* ---------- «Показать ещё»: порционная догрузка без перезагрузки ---------- */
+
+    document.querySelectorAll('[data-load-more-btn]').forEach((button) => {
+        const targetId = button.getAttribute('data-load-more-btn');
+        const container = targetId ? document.getElementById(targetId) : null;
+        if (!container) {
+            return;
+        }
+
+        const items = Array.from(container.querySelectorAll('.load-more-item'));
+        const batch = Math.max(1, Number.parseInt(button.getAttribute('data-batch') || '12', 10) || 12);
+        const counter = button.querySelector('[data-load-more-count]');
+        let shown = Math.min(batch, items.length);
+
+        function applyVisibility() {
+            items.forEach((item, index) => {
+                item.classList.toggle('is-extra-hidden', index >= shown);
+            });
+
+            const remaining = items.length - shown;
+            button.hidden = remaining <= 0;
+            if (counter) {
+                counter.textContent = remaining > 0 ? `· осталось ${remaining}` : '';
+            }
+        }
+
+        applyVisibility();
+
+        button.addEventListener('click', () => {
+            shown = Math.min(items.length, shown + batch);
+            applyVisibility();
+        });
+    });
 })();
