@@ -156,7 +156,7 @@ def collect_posts(channel: str, limit: int) -> list[dict]:
     before: int | None = None
     source_url = f"https://t.me/s/{channel}"
 
-    for _page in range(14):
+    for _page in range(30):
         url = source_url if before is None else f"{source_url}?before={before}"
         try:
             html = fetch(url)

@@ -105,3 +105,22 @@ python scripts/deploy.py
 python scripts/build.py     # свежие посты и видео
 python scripts/deploy.py    # выгрузка на сайт
 ```
+
+## Автоматическое обновление
+
+Сайт сам подтягивает свежий контент по расписанию. На машине разработки
+нужно один раз установить задачу планировщика Windows (ежедневно в 10:00):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\install_autoupdate.ps1
+```
+
+Что происходит в назначенное время (`scripts/auto_update.ps1`):
+
+1. Синхронизация Telegram (до 60 постов, медиа скачивается локально) и YouTube
+   (до 90 длинных видео постранично, без Shorts, с описаниями).
+2. Если контент изменился — коммит, пуш на GitHub и выгрузка на хостинг.
+3. Если изменений нет — ничего не деплоится.
+
+Лог — в `logs/autoupdate.log`. Снять задачу:
+`Unregister-ScheduledTask -TaskName OG-Lab-AutoUpdate`.

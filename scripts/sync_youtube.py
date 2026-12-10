@@ -225,12 +225,20 @@ def parse_lockup(lockup: dict) -> dict | None:
     }
 
 
-def parse_videos_tab(html: str) -> list[dict]:
-    data = extract_initial_data(html)
-    if not data:
-        return []
+def duration_seconds(duration: str) -> int:
+    parts = duration.strip().split(":")
+    try:
+        numbers = [int(part) for part in parts]
+    except ValueError:
+        return 0
+    total = 0
+    for number in numbers:
+        total = total * 60 + number
+    return total
 
-    # Новый формат страницы: lockupViewModel (30 элементов).
+
+def videos_from_data(data: object) -> list[dict]:
+    """Длинные видео из lockupViewModel любого ответа (страница или продолжение)."""
     lockups: list[dict] = []
     collect_lockups(data, lockups)
 
@@ -241,6 +249,8 @@ def parse_videos_tab(html: str) -> list[dict]:
         if not parsed or not parsed["duration"]:
             continue
         if parsed["content_type"] not in ("", "LOCKUP_CONTENT_TYPE_VIDEO"):
+            continue
+        if duration_seconds(parsed["duration"]) <= 60:
             continue
         if parsed["id"] in seen:
             continue
@@ -259,7 +269,65 @@ def parse_videos_tab(html: str) -> list[dict]:
                 "is_short": False,
             }
         )
+    return videos
 
+
+def find_continuation_token(node: object) -> str:
+    if isinstance(node, dict):
+        renderer = node.get("continuationItemRenderer")
+        if isinstance(renderer, dict):
+            endpoint = renderer.get("continuationEndpoint", {})
+            if isinstance(endpoint, dict):
+                command = endpoint.get("continuationCommand", {})
+                if isinstance(command, dict) and command.get("token"):
+                    return str(command["token"])
+        for value in node.values():
+            found = find_continuation_token(value)
+            if found:
+                return found
+    elif isinstance(node, list):
+        for item in node:
+            found = find_continuation_token(item)
+            if found:
+                return found
+    return ""
+
+
+def fetch_continuation(token: str) -> dict | None:
+    payload = {
+        "context": {
+            "client": {
+                "clientName": "WEB",
+                "clientVersion": "2.20260101.00.00",
+                "hl": "ru",
+                "gl": "RU",
+            }
+        },
+        "continuation": token,
+    }
+    request = urllib.request.Request(
+        "https://www.youtube.com/youtubei/v1/browse?key=AIzaSyAO_FJ2Slq9qT_nekEVHEKDI8zyGICZVGw",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "User-Agent": USER_AGENT,
+            "Content-Type": "application/json",
+            "Origin": "https://www.youtube.com",
+            "Referer": "https://www.youtube.com/",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8", errors="replace"))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+        return None
+
+
+def parse_videos_tab(html: str) -> list[dict]:
+    data = extract_initial_data(html)
+    if not data:
+        return []
+
+    videos = videos_from_data(data)
     if videos:
         return videos
 
@@ -421,7 +489,7 @@ def enrich_descriptions(videos: list[dict]) -> list[dict]:
     if not missing:
         return videos
 
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=8) as pool:
         descriptions = list(pool.map(lambda v: fetch_description(v["id"]), missing))
 
     by_id = {video["id"]: text for video, text in zip(missing, descriptions)}
@@ -451,6 +519,28 @@ def sync() -> int:
 
         videos = parse_videos_tab(html)
         source = videos_url
+
+        # Страницы по continuation-токену, пока не наберём лимит.
+        data = extract_initial_data(html)
+        token = find_continuation_token(data) if data else ""
+        seen_ids = {video["id"] for video in videos}
+        for _page in range(12):
+            if not token or len(videos) >= limit:
+                break
+            page_data = fetch_continuation(token)
+            if not page_data:
+                break
+            fresh = [
+                video
+                for video in videos_from_data(page_data)
+                if video["id"] not in seen_ids
+            ]
+            if not fresh:
+                break
+            for video in fresh:
+                seen_ids.add(video["id"])
+                videos.append(video)
+            token = find_continuation_token(page_data)
     except (urllib.error.URLError, TimeoutError) as exc:
         print(f"[youtube] вкладка Videos недоступна: {exc}", file=sys.stderr)
 
