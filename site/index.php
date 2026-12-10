@@ -9,10 +9,8 @@ $profile = data_load('profile');
 $links = data_load('links');
 $posts = data_load('posts');
 $videos = data_load('videos');
-$projects = data_load('projects');
 
 $longVideos = long_videos($videos['items'] ?? []);
-$projectItems = $projects['items'] ?? [];
 $siteLinks = visible_links($links);
 
 $linkById = [];
@@ -22,7 +20,6 @@ foreach ($links['items'] ?? [] as $item) {
 
 $telegramUrl = $linkById['telegram']['url'] ?? 'https://t.me/engeneer_13';
 $youtubeUrl = $linkById['youtube']['url'] ?? 'https://www.youtube.com/@german.chanel';
-$subscribers = (int) ($profile['stats']['subscribers'] ?? 0);
 $avatar = avatar_path($profile['avatar'] ?? null);
 
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
@@ -42,26 +39,6 @@ require SRC_ROOT . '/templates/header.php';
             <h1 class="hero-title">Инженерия,<br>которую видно</h1>
             <p class="hero-tagline"><?= e($profile['tagline'] ?? '') ?></p>
             <p class="hero-bio"><?= e($profile['bio'] ?? '') ?></p>
-
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#feed">Свежий поток</a>
-                <a class="btn btn-ghost" href="/contacts.php">Связаться</a>
-            </div>
-
-            <dl class="stats">
-                <div class="stat">
-                    <dt>Подписчики TG</dt>
-                    <dd><?= e(number_format($subscribers, 0, '.', ' ')) ?></dd>
-                </div>
-                <div class="stat">
-                    <dt>Видео без Shorts</dt>
-                    <dd><?= e(count($longVideos)) ?></dd>
-                </div>
-                <div class="stat">
-                    <dt>Работ</dt>
-                    <dd><?= e(str_pad((string) count($projectItems), 2, '0', STR_PAD_LEFT)) ?></dd>
-                </div>
-            </dl>
         </div>
 
         <aside class="hero-board-wrap">
