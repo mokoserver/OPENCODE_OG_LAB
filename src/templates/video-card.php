@@ -31,5 +31,11 @@ $views = $video['views'] ?? '';
         <h3 class="video-title">
             <a href="<?= e($video['url'] ?? '#') ?>" target="_blank" rel="noopener"><?= e($video['title'] ?? 'Без названия') ?></a>
         </h3>
+        <?php if (!empty($video['description'])): ?>
+            <p class="video-desc"><?= e(short_text((string) $video['description'], 210)) ?></p>
+        <?php endif; ?>
+        <a class="card-link" href="<?= e($video['url'] ?? '#') ?>" target="_blank" rel="noopener">
+            Смотреть на YouTube <span aria-hidden="true">↗</span>
+        </a>
     </div>
 </article>

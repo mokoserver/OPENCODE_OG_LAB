@@ -11,7 +11,6 @@ $posts = data_load('posts');
 $videos = data_load('videos');
 $projects = data_load('projects');
 
-$postItems = $posts['items'] ?? [];
 $longVideos = long_videos($videos['items'] ?? []);
 $projectItems = $projects['items'] ?? [];
 $siteLinks = visible_links($links);
@@ -96,93 +95,45 @@ require SRC_ROOT . '/templates/header.php';
     </div>
 </section>
 
+<?php
+$_feedPage = paginate_items($longVideos, (int) ($_GET['page'] ?? 1), 6);
+$feedVideos = $_feedPage['items'];
+?>
 <section class="section feed-section" id="feed">
     <div class="container">
         <div class="section-head">
             <div>
-                <p class="eyebrow mono">Поток</p>
-                <h2>Новости, видео и работы</h2>
+                <p class="eyebrow mono">Поток · YouTube без Shorts</p>
+                <h2>Видео с описанием</h2>
             </div>
-            <p class="feed-hint mono">TG · YouTube · проекты — в одном месте</p>
+            <p class="feed-hint mono">
+                <?= e($_feedPage['total']) ?> видео · страница <?= e($_feedPage['page']) ?> из <?= e($_feedPage['totalPages']) ?>
+            </p>
         </div>
 
-        <div class="feed-tabs" data-tabs>
-            <div class="feed-tabbar" role="tablist" aria-label="Ленты сайта">
-                <button class="feed-tab is-active" type="button" role="tab" id="tab-news" aria-selected="true" aria-controls="panel-news" data-tab="news">
-                    <span class="feed-tab-icon badge-telegram"><?= social_icon('telegram') ?></span>
-                    Новости
-                    <span class="feed-tab-count mono"><?= e(count($postItems)) ?></span>
-                </button>
-                <button class="feed-tab" type="button" role="tab" id="tab-video" aria-selected="false" aria-controls="panel-video" data-tab="video" tabindex="-1">
-                    <span class="feed-tab-icon badge-youtube"><?= social_icon('youtube') ?></span>
-                    Видео
-                    <span class="feed-tab-count mono"><?= e(count($longVideos)) ?></span>
-                </button>
-                <button class="feed-tab" type="button" role="tab" id="tab-projects" aria-selected="false" aria-controls="panel-projects" data-tab="projects" tabindex="-1">
-                    <span class="feed-tab-icon feed-tab-icon--plain mono">01</span>
-                    Работы
-                    <span class="feed-tab-count mono"><?= e(str_pad((string) count($projectItems), 2, '0', STR_PAD_LEFT)) ?></span>
-                </button>
+        <?php if (!empty($feedVideos)): ?>
+            <div class="grid grid-videos grid-videos--home">
+                <?php foreach ($feedVideos as $video): ?>
+                    <?php require SRC_ROOT . '/templates/video-card.php'; ?>
+                <?php endforeach; ?>
             </div>
 
-            <div class="feed-panel is-active" role="tabpanel" id="panel-news" aria-labelledby="tab-news" data-panel="news">
-                <?php if (!empty($postItems)): ?>
-                    <div class="grid grid-posts">
-                        <?php foreach (array_slice($postItems, 0, 6) as $post): ?>
-                            <?php require SRC_ROOT . '/templates/post-card.php'; ?>
-                        <?php endforeach; ?>
-                    </div>
-                    <p class="feed-more"><a href="/blog.php">Все новости из Telegram <span aria-hidden="true">→</span></a></p>
-                <?php else: ?>
-                    <p class="empty">Лента пока пуста. Запустите <code>python scripts/build.py</code>.</p>
-                <?php endif; ?>
-            </div>
+            <?php
+            $paginationBase = '/';
+            $currentPage = $_feedPage['page'];
+            $totalPages = $_feedPage['totalPages'];
+            $paginationAnchor = '#feed';
+            require SRC_ROOT . '/templates/pagination.php';
+            ?>
+        <?php else: ?>
+            <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
+        <?php endif; ?>
 
-            <div class="feed-panel" role="tabpanel" id="panel-video" aria-labelledby="tab-video" data-panel="video" hidden>
-                <?php if (!empty($longVideos)): ?>
-                    <div class="grid grid-videos grid-videos--home">
-                        <?php foreach (array_slice($longVideos, 0, 6) as $video): ?>
-                            <?php require SRC_ROOT . '/templates/video-card.php'; ?>
-                        <?php endforeach; ?>
-                    </div>
-                    <p class="feed-more"><a href="/video.php">Все длинные видео <span aria-hidden="true">→</span></a></p>
-                <?php else: ?>
-                    <p class="empty">Длинных видео в ленте пока нет — канал ведёт в основном Shorts.</p>
-                <?php endif; ?>
-            </div>
-
-            <div class="feed-panel" role="tabpanel" id="panel-projects" aria-labelledby="tab-projects" data-panel="projects" hidden>
-                <?php if (!empty($projectItems)): ?>
-                    <div class="grid grid-projects-home">
-                        <?php foreach (array_slice($projectItems, 0, 4) as $i => $item): ?>
-                            <?php $num = str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT); ?>
-                            <article class="card project-card">
-                                <a class="project-cover" href="<?= e($item['url'] ?? '#') ?>" target="_blank" rel="noopener">
-                                    <?php if (!empty($item['cover'])): ?>
-                                        <img src="<?= e($item['cover']) ?>" alt="" loading="lazy" decoding="async">
-                                    <?php endif; ?>
-                                    <span class="project-num mono"><?= $num ?></span>
-                                </a>
-                                <div class="card-body">
-                                    <div class="card-meta mono">
-                                        <span><?= e($item['category'] ?? '') ?></span>
-                                        <span class="dot-sep" aria-hidden="true">·</span>
-                                        <span><?= e($item['year'] ?? '') ?></span>
-                                    </div>
-                                    <h3 class="video-title">
-                                        <a href="<?= e($item['url'] ?? '#') ?>" target="_blank" rel="noopener"><?= e($item['title'] ?? '') ?></a>
-                                    </h3>
-                                    <p class="card-text card-text--muted"><?= e(short_text((string) ($item['summary'] ?? ''), 120)) ?></p>
-                                </div>
-                            </article>
-                        <?php endforeach; ?>
-                    </div>
-                    <p class="feed-more"><a href="/projects.php">Все работы <span aria-hidden="true">→</span></a></p>
-                <?php else: ?>
-                    <p class="empty">Работы скоро появятся.</p>
-                <?php endif; ?>
-            </div>
-        </div>
+        <p class="feed-more">
+            <a href="<?= e($youtubeUrl) ?>" target="_blank" rel="noopener">Канал на YouTube <span aria-hidden="true">↗</span></a>
+            · <a href="/video.php">Все видео</a>
+            · <a href="/blog.php">Новости из Telegram</a>
+        </p>
     </div>
 </section>
 

@@ -243,3 +243,23 @@ function long_videos(array $items): array
 {
     return array_values(array_filter($items, static fn (array $v): bool => !is_short_video($v)));
 }
+
+/**
+ * Нарезка списка для пагинации.
+ * Возвращает ключи: items, page, perPage, total, totalPages.
+ */
+function paginate_items(array $items, int $page, int $perPage): array
+{
+    $perPage = max(1, $perPage);
+    $total = count($items);
+    $totalPages = max(1, (int) ceil($total / $perPage));
+    $page = max(1, min($page, $totalPages));
+
+    return [
+        'items' => array_slice($items, ($page - 1) * $perPage, $perPage),
+        'page' => $page,
+        'perPage' => $perPage,
+        'total' => $total,
+        'totalPages' => $totalPages,
+    ];
+}

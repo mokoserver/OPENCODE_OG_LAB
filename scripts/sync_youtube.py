@@ -359,6 +359,78 @@ def parse_feed(xml_bytes: bytes) -> tuple[list[dict], int]:
     return videos, excluded
 
 
+def find_short_description(node: object) -> str:
+    if isinstance(node, dict):
+        details = node.get("videoDetails")
+        if isinstance(details, dict) and details.get("shortDescription"):
+            return str(details["shortDescription"]).strip()
+        for value in node.values():
+            found = find_short_description(value)
+            if found:
+                return found
+    elif isinstance(node, list):
+        for item in node:
+            found = find_short_description(item)
+            if found:
+                return found
+    return ""
+
+
+def extract_description_from_html(html: str) -> str:
+    match = re.search(r'"shortDescription"\s*:\s*"((?:\\.|[^"\\])*)"', html)
+    if not match:
+        return ""
+    try:
+        return json.loads('"' + match.group(1) + '"')
+    except json.JSONDecodeError:
+        return ""
+
+
+def fetch_description(video_id: str) -> str:
+    cache_dir = CACHE_DIR / "descriptions"
+    cache_file = cache_dir / f"{video_id}.txt"
+    if cache_file.is_file():
+        return cache_file.read_text(encoding="utf-8", errors="replace").strip()
+
+    try:
+        url = f"https://www.youtube.com/watch?v={video_id}&hl=ru"
+        html = fetch(url).decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError):
+        return ""
+
+    description = extract_description_from_html(html)
+    if not description:
+        data = extract_initial_data(html)
+        description = find_short_description(data) if data else ""
+    description = re.sub(r"\s+", " ", description).strip()[:1200]
+
+    if description:
+        cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_file.write_text(description, encoding="utf-8")
+    return description
+
+
+def enrich_descriptions(videos: list[dict]) -> list[dict]:
+    """Добираем описания со страниц видео. Параллельно, с кешем на диске."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def needs(video: dict) -> bool:
+        return not (video.get("description") or "").strip()
+
+    missing = [video for video in videos if needs(video)]
+    if not missing:
+        return videos
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        descriptions = list(pool.map(lambda v: fetch_description(v["id"]), missing))
+
+    by_id = {video["id"]: text for video, text in zip(missing, descriptions)}
+    for video in videos:
+        if needs(video):
+            video["description"] = by_id.get(video["id"], "")
+    return videos
+
+
 def sync() -> int:
     config = load_config()
     handle = config.get("handle", "@german.chanel")
@@ -402,7 +474,7 @@ def sync() -> int:
             if not videos:
                 return 1
 
-    videos = videos[:limit]
+    videos = enrich_descriptions(videos[:limit])
     payload = {
         "source": source,
         "channel_id": channel_id,
