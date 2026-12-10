@@ -1,17 +1,16 @@
 (() => {
     'use strict';
 
-    /* ---------- Переключатель ленты: Видео / Блог ---------- */
+    /* ---------- Переключатель ленты: Видео / Блог (без прокрутки) ---------- */
 
     const switchers = Array.from(document.querySelectorAll('[data-feed-switch]'));
     const panels = Array.from(document.querySelectorAll('[data-feed-panel]'));
-    const feed = document.getElementById('feed');
 
     if (switchers.length === 0 || panels.length === 0) {
         return;
     }
 
-    function activate(mode, scroll = false) {
+    function activate(mode) {
         switchers.forEach((button) => {
             const active = button.getAttribute('data-feed-switch') === mode;
             button.classList.toggle('is-active', active);
@@ -24,10 +23,6 @@
             panel.hidden = !active;
         });
 
-        if (scroll && feed) {
-            feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-
         history.replaceState(null, '', mode === 'blog' ? '#feed-blog' : '#feed-video');
     }
 
@@ -35,12 +30,12 @@
         button.addEventListener('click', () => {
             const mode = button.getAttribute('data-feed-switch');
             if (mode) {
-                activate(mode, true);
+                activate(mode);
             }
         });
     });
 
     if (location.hash === '#feed-blog') {
-        activate('blog', false);
+        activate('blog');
     }
 })();

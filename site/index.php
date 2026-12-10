@@ -13,8 +13,8 @@ $videos = data_load('videos');
 $longVideos = long_videos($videos['items'] ?? []);
 $allPosts = $posts['items'] ?? [];
 
-$videoFeed = paginate_items($longVideos, (int) ($_GET['video_page'] ?? 1), 6);
-$blogFeed = paginate_items($allPosts, (int) ($_GET['blog_page'] ?? 1), 5);
+$videoFeed = paginate_items($longVideos, (int) ($_GET['video_page'] ?? 1), 12);
+$blogFeed = paginate_items($allPosts, (int) ($_GET['blog_page'] ?? 1), 10);
 $feedMode = isset($_GET['blog_page']) ? 'blog' : 'video';
 
 $pageTitle = $site['title'] ?? 'Олег Герман — инженер-разработчик';
@@ -77,21 +77,6 @@ require SRC_ROOT . '/templates/header.php';
 
 <section class="section feed-section" id="feed">
     <div class="container">
-        <div class="feed-switch-mini" role="group" aria-label="Что показать в ленте">
-            <button
-                class="feed-switch-btn<?= $feedMode === 'video' ? ' is-active' : '' ?>"
-                type="button"
-                data-feed-switch="video"
-                aria-pressed="<?= $feedMode === 'video' ? 'true' : 'false' ?>"
-            >Видео</button>
-            <button
-                class="feed-switch-btn<?= $feedMode === 'blog' ? ' is-active' : '' ?>"
-                type="button"
-                data-feed-switch="blog"
-                aria-pressed="<?= $feedMode === 'blog' ? 'true' : 'false' ?>"
-            >Блог</button>
-        </div>
-
         <div class="feed-panel" data-feed-panel="video"<?= $feedMode === 'video' ? '' : ' hidden' ?>>
             <?php if (!empty($videoFeed['items'])): ?>
                 <div class="grid grid-videos grid-videos--home">
