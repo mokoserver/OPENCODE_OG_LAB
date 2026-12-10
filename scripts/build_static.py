@@ -100,6 +100,11 @@ def main() -> int:
     total = 0
     for page_name, route in PAGES.items():
         html = render_page(SITE / page_name)
+        canonical = f'<link rel="canonical" href="https://og-lab.ru/{route}">'
+        html = html.replace(
+            '<link rel="canonical" href="https://og-lab.ru/">',
+            canonical,
+        )
         target = DIST / route / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
