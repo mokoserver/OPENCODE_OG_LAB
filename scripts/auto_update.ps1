@@ -1,5 +1,5 @@
-# Автообновление сайта: синк контента + релиз (коммит, пуш, деплой).
-# Запускается вручную или по расписанию (см. install_autoupdate.ps1).
+# Auto-update: content sync + release (commit, push, deploy).
+# Run manually or on a schedule (see install_autoupdate.ps1).
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\auto_update.ps1
 
@@ -16,27 +16,27 @@ function Write-Log([string]$Text) {
 }
 
 Set-Location $Root
-Write-Log "Старт автообновления"
+Write-Log "Auto-update started"
 
-Write-Log "Синхронизация Telegram и YouTube..."
+Write-Log "Syncing Telegram and YouTube..."
 & python scripts\build.py 2>&1 | ForEach-Object { Write-Log $_ }
 if ($LASTEXITCODE -ne 0) {
-    Write-Log "Синхронизация завершилась с ошибкой, релиз пропущен"
+    Write-Log "Sync failed, release skipped"
     exit 1
 }
 
 $changes = & git status --porcelain -- data site/assets/img/tg
 if (-not $changes) {
-    Write-Log "Изменений контента нет, релиз не нужен"
+    Write-Log "No content changes, nothing to release"
     exit 0
 }
 
-Write-Log "Есть изменения, запускаю релиз..."
+Write-Log "Content changed, running release..."
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm"
-& python scripts\release.py -m "Автообновление контента $stamp" 2>&1 | ForEach-Object { Write-Log $_ }
+& python scripts\release.py -m "Auto content update $stamp" 2>&1 | ForEach-Object { Write-Log $_ }
 if ($LASTEXITCODE -ne 0) {
-    Write-Log "Релиз завершился с ошибкой"
+    Write-Log "Release failed"
     exit 1
 }
 
-Write-Log "Готово: сайт обновлён на хостинге и GitHub"
+Write-Log "Done: site updated on hosting and GitHub"

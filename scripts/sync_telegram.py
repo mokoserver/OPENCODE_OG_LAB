@@ -265,9 +265,27 @@ def sync() -> int:
         post.pop("number", None)
 
     posts.sort(key=lambda item: item["date"], reverse=True)
+    updated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if OUT_FILE.is_file():
+        try:
+            old = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old = {}
+        if old.get("items") == posts:
+            updated = old.get("updated", updated)
+            payload = {
+                "source": source_url,
+                "updated": updated,
+                "count": len(posts),
+                "items": posts,
+            }
+            if old == payload:
+                print(f"[telegram] без изменений ({len(posts)}), файл не перезаписан")
+                return 0
+
     payload = {
         "source": source_url,
-        "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "updated": updated,
         "count": len(posts),
         "items": posts,
     }

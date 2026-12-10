@@ -565,10 +565,30 @@ def sync() -> int:
                 return 1
 
     videos = enrich_descriptions(videos[:limit])
+    updated = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if OUT_FILE.is_file():
+        try:
+            old = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old = {}
+        if old.get("items") == videos:
+            updated = old.get("updated", updated)
+            payload = {
+                "source": source,
+                "channel_id": channel_id,
+                "updated": updated,
+                "count": len(videos),
+                "shorts_excluded": excluded_shorts,
+                "items": videos,
+            }
+            if old == payload:
+                print(f"[youtube] без изменений ({len(videos)}), файл не перезаписан")
+                return 0
+
     payload = {
         "source": source,
         "channel_id": channel_id,
-        "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "updated": updated,
         "count": len(videos),
         "shorts_excluded": excluded_shorts,
         "items": videos,

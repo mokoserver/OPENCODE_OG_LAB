@@ -1,4 +1,4 @@
-# Установка ежедневного автообновления сайта (задача планировщика Windows).
+# Install daily auto-update (Windows Task Scheduler).
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\install_autoupdate.ps1
 #   powershell -ExecutionPolicy Bypass -File scripts\install_autoupdate.ps1 -Hour 9 -Minute 30
@@ -15,5 +15,5 @@ $Trigger = New-ScheduledTaskTrigger -Daily -At ("{0:D2}:{1:D2}" -f $Hour, $Minut
 $Settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 Register-ScheduledTask -TaskName "OG-Lab-AutoUpdate" -Action $Action -Trigger $Trigger -Settings $Settings -Force | Out-Null
-Write-Output "Задача OG-Lab-AutoUpdate установлена: ежедневно в $Hour`:$Minute"
-Write-Output "Снять:  Unregister-ScheduledTask -TaskName OG-Lab-AutoUpdate -Confirm:`$false"
+Write-Output "Task OG-Lab-AutoUpdate installed: daily at $Hour`:$Minute"
+Write-Output "Remove: Unregister-ScheduledTask -TaskName OG-Lab-AutoUpdate -Confirm:`$false"
