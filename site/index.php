@@ -186,43 +186,4 @@ require SRC_ROOT . '/templates/header.php';
     </div>
 </section>
 
-<section class="section about-section" id="about">
-    <div class="container about-grid">
-        <div class="about-copy">
-            <p class="eyebrow mono">О проекте</p>
-            <h2>Показываю дело, а не обещания</h2>
-            <p>
-                Здесь собраны разработки, оборудование и материалы, которые Олег показывает
-                в Telegram и на YouTube. Сайт — точка входа: свежий поток, длинные видео и все способы связи.
-            </p>
-            <p>
-                Без баз данных и лишних зависимостей: контент обновляется скриптом,
-                страницы собираются на PHP, данные лежат в обычных JSON-файлах.
-            </p>
-            <p>
-                <a href="/contacts.php">Страница контактов →</a>
-            </p>
-        </div>
-
-        <ul class="fact-list">
-            <li>
-                <span class="fact-label mono">Канал</span>
-                <span class="fact-value">Telegram «Engineer»</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Видео</span>
-                <span class="fact-value">YouTube «Олег German»</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Тематика</span>
-                <span class="fact-value">Разработки и оборудование</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Лента</span>
-                <span class="fact-value">Новости · видео · работы</span>
-            </li>
-        </ul>
-    </div>
-</section>
-
 <?php require SRC_ROOT . '/templates/footer.php'; ?>

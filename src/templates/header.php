@@ -57,8 +57,25 @@ $avatar = avatar_path($profile['avatar'] ?? null);
         <div class="header-socials" aria-label="Соцсети">
             <?php foreach (visible_links($links ?? []) as $link): ?>
                 <?php if (!in_array($link['accent'] ?? '', ['telegram', 'youtube'], true)): continue; endif; ?>
-                <a class="header-social badge-<?= e($link['accent'] ?? 'default') ?>" href="<?= e($link['url'] ?? '#') ?>" target="_blank" rel="noopener" aria-label="<?= e($link['title'] ?? '') ?>">
+                <?php
+                $socialLabel = match ($link['id'] ?? '') {
+                    'telegram' => 'Канал',
+                    'telegram-group' => 'Группа',
+                    default => '',
+                };
+                ?>
+                <a
+                    class="header-social badge-<?= e($link['accent'] ?? 'default') ?><?= $socialLabel !== '' ? ' header-social--labeled' : '' ?>"
+                    href="<?= e($link['url'] ?? '#') ?>"
+                    target="_blank"
+                    rel="noopener"
+                    title="<?= e($link['title'] ?? '') ?>"
+                    aria-label="<?= e($link['title'] ?? '') ?>"
+                >
                     <?= social_icon($link['accent'] ?? '') ?>
+                    <?php if ($socialLabel !== ''): ?>
+                        <span class="header-social-label"><?= e($socialLabel) ?></span>
+                    <?php endif; ?>
                 </a>
             <?php endforeach; ?>
         </div>

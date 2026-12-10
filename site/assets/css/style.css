@@ -206,6 +206,44 @@ a:hover {
     background: linear-gradient(145deg, #ff3b30, #d9001b);
 }
 
+.header-social--labeled {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    height: 36px;
+    padding: 0 13px 0 9px;
+    border-radius: 999px;
+}
+
+.header-social--labeled svg {
+    width: 16px;
+    height: 16px;
+}
+
+.header-social-label {
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .header-socials {
+        margin-left: 0;
+    }
+
+    .header-social--labeled {
+        padding: 0 10px 0 7px;
+    }
+
+    .brand-role {
+        display: none;
+    }
+}
+
 .nav {
     display: flex;
     gap: 4px;
