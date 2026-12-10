@@ -33,7 +33,7 @@ $youtubeUrl = $linkById['youtube']['url'] ?? 'https://www.youtube.com/@german.ch
 
 $pageTitle = 'Работы — ' . ($profile['name'] ?? 'Олег Герман');
 $pageDescription = 'Разработки и разборы: навигация, ремонт, модернизация и диагностика оборудования.';
-$active = '/projects.php';
+$active = '/projects/';
 $extraCss = ['/assets/css/projects.css'];
 $extraJs = ['/assets/js/projects.js'];
 
@@ -184,7 +184,7 @@ require SRC_ROOT . '/templates/header.php';
             </div>
             <p class="pr-empty" hidden>По этому направлению пока нет работ.</p>
         <?php else: ?>
-            <p class="empty">Работы скоро появятся. Пока — смотрите <a href="/video.php">видео</a>.</p>
+            <p class="empty">Работы скоро появятся. Пока — смотрите <a href="/video/">видео</a>.</p>
         <?php endif; ?>
     </div>
 </section>

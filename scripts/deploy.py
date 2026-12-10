@@ -61,7 +61,18 @@ def require(env: dict[str, str], key: str) -> str:
 
 
 def collect_files() -> list[tuple[Path, str]]:
-    """Пара (локальный файл, путь относительно docroot)."""
+    """Пара (локальный файл, путь относительно docroot).
+
+    Если собран dist/ (статика) — выгружаем его. Иначе — legacy-раскладка PHP.
+    """
+    dist = ROOT / "dist"
+    if (dist / "index.html").is_file():
+        items: list[tuple[Path, str]] = []
+        for path in sorted(dist.rglob("*")):
+            if path.is_file() and "__pycache__" not in path.parts:
+                items.append((path, path.relative_to(dist).as_posix()))
+        return items
+
     items: list[tuple[Path, str]] = []
 
     def add(local_root: Path, remote_prefix: str) -> None:

@@ -35,6 +35,15 @@ def main() -> int:
         return 1
 
     if not args.no_deploy:
+        print("\n== Статическая сборка ==")
+        build = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "build_static.py")],
+            cwd=ROOT,
+        )
+        if build.returncode != 0:
+            print("[release] статическая сборка не прошла, релиз прерван", file=sys.stderr)
+            return 1
+
         result = subprocess.run(
             [sys.executable, str(ROOT / "scripts" / "deploy.py")],
             cwd=ROOT,

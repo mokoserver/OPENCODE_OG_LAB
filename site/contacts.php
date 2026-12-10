@@ -14,7 +14,7 @@ $avatar = avatar_path($profile['avatar'] ?? null);
 
 $pageTitle = 'Контакты — ' . ($profile['name'] ?? 'Олег Герман');
 $pageDescription = 'Как связаться с Олегом Германом: Telegram-канал, телеграм-группа и YouTube.';
-$active = '/contacts.php';
+$active = '/contacts/';
 $extraCss = ['/assets/css/contacts.css'];
 $extraJs = ['/assets/js/contacts.js'];
 

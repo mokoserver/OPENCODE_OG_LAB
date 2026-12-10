@@ -53,7 +53,7 @@
     <div class="container footer-meta">
         <span>© <?= date('Y') ?> <?= e($profile['name'] ?? 'Олег Герман') ?></span>
         <div class="footer-meta-right">
-            <a class="footer-brandbook" href="/brandbook.php">Брендбук</a>
+            <a class="footer-brandbook" href="/brandbook/">Брендбук</a>
             <?php if (!empty($posts['updated'])): ?>
                 <span class="mono">Лента обновлена: <?= e(ru_date($posts['updated'])) ?></span>
             <?php endif; ?>

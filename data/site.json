@@ -8,7 +8,7 @@
   "nav": [
     { "title": "Главная", "href": "/" },
     { "title": "Поток", "href": "/#feed" },
-    { "title": "О проекте", "href": "/about.php" },
-    { "title": "Контакты", "href": "/contacts.php" }
+    { "title": "О проекте", "href": "/about/" },
+    { "title": "Контакты", "href": "/contacts/" }
   ]
 }

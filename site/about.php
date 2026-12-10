@@ -35,7 +35,7 @@ foreach ($postItems as $post) {
 
 $pageTitle = 'О проекте — ' . ($profile['name'] ?? 'Олег Герман');
 $pageDescription = 'Личный блог инженера Олега Германа: разработки, оборудование, ремонт и измерения — в Telegram и на YouTube.';
-$active = '/about.php';
+$active = '/about/';
 $extraCss = ['/assets/css/about.css'];
 
 require SRC_ROOT . '/templates/header.php';
@@ -108,7 +108,7 @@ require SRC_ROOT . '/templates/header.php';
                 <p class="eyebrow mono">Фото</p>
                 <h2>С рабочего стола</h2>
             </div>
-            <a class="section-link" href="/blog.php">Все записи <span aria-hidden="true">→</span></a>
+            <a class="section-link" href="/blog/">Все записи <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="about-gallery">
@@ -130,7 +130,7 @@ require SRC_ROOT . '/templates/header.php';
                 <p class="eyebrow mono">Видео</p>
                 <h2>Свежие разборы</h2>
             </div>
-            <a class="section-link" href="/video.php">Все видео <span aria-hidden="true">→</span></a>
+            <a class="section-link" href="/video/">Все видео <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="grid grid-videos about-videos">

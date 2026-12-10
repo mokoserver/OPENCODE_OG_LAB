@@ -13,7 +13,7 @@ $name = $profile['name'] ?? 'Олег Герман';
 
 $pageTitle = 'Брендбук — ' . $name;
 $pageDescription = 'Дизайн-система сайта: логотип, палитра, типографика, сетка, компоненты и правила тона.';
-$active = '/brandbook.php';
+$active = '/brandbook/';
 $extraCss = ['/assets/css/brandbook.css'];
 $extraJs = ['/assets/js/brandbook.js'];
 

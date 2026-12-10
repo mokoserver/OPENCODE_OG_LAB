@@ -12,8 +12,8 @@
 # 1. Подтянуть свежий контент (нужен интернет)
 python scripts/build.py
 
-# 2. Запустить сайт локально
-php -S localhost:8080 -t site
+# 2. Запустить сайт локально (с красивыми URL через router.php)
+php -S localhost:8123 -t site router.php
 
 # 3. Открыть http://localhost:8080
 ```
