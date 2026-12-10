@@ -203,13 +203,43 @@ function visible_links(array $links): array
 }
 
 /**
- * Иконка соцсети по полю accent. Возвращает безопасный inline-SVG.
+ * Фирменная иконка соцсети (сплошной силуэт).
+ * Telegram — белый самолёт на синей подложке, YouTube — белая рамка с треугольником на красной.
  */
 function social_icon(string $network): string
 {
     return match ($network) {
-        'telegram' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>',
-        'youtube' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.2 9.4 4.8 2.6-4.8 2.6V9.4Z" fill="currentColor" stroke="none"/></svg>',
+        'telegram' => '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false"><path d="M21.9 3.4c.3-1-.7-1.9-1.6-1.5L2.5 9.2c-1 .4-.9 1.9.1 2.2l4.5 1.4 1.7 5.3c.3.9 1.4 1.2 2.1.6l2.4-2.3 4.2 3.1c.8.6 2 .1 2.2-.9l3-15.2Zm-13.5 9.4 9.8-7.6c.2-.1.4.1.3.3l-8.6 8.1-.4 3.3-1.1-4.1Z"/></svg>',
+        'youtube' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="4"/><path d="M10.1 9.3v5.4L15.2 12l-5.1-2.7Z" fill="currentColor" stroke="none"/></svg>',
+        'facebook' => '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.4 21v-7.2h2.4l.36-2.8H13.4V9.2c0-.81.23-1.37 1.4-1.37h1.5V5.35c-.26-.03-1.15-.11-2.19-.11-2.17 0-3.66 1.32-3.66 3.76v2H8v2.8h2.45V21h3Z"/></svg>',
+        'instagram' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
         default => '',
     };
+}
+
+/** Видео — Shorts? Судим по флагу синка, URL и длительности. */
+function is_short_video(array $video): bool
+{
+    if (!empty($video['is_short'])) {
+        return true;
+    }
+
+    $url = (string) ($video['url'] ?? '');
+    if (str_contains($url, '/shorts/')) {
+        return true;
+    }
+
+    $duration = (string) ($video['duration'] ?? '');
+    if ($duration !== '' && preg_match('/^(?:(\d+):)?(\d{1,2}):(\d{2})$/', $duration, $m)) {
+        $seconds = ((int) ($m[1] ?: 0) * 3600) + ((int) $m[2] * 60) + (int) $m[3];
+        return $seconds > 0 && $seconds <= 60;
+    }
+
+    return false;
+}
+
+/** Только длинные видео — лента без Shorts. */
+function long_videos(array $items): array
+{
+    return array_values(array_filter($items, static fn (array $v): bool => !is_short_video($v)));
 }

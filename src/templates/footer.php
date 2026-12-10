@@ -5,7 +5,7 @@
 ?>
 </main>
 
-<footer class="site-footer" id="contacts">
+<footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-about">
             <div class="footer-brand">
@@ -17,16 +17,19 @@
                     <div class="footer-role"><?= e($profile['role'] ?? '') ?></div>
                 </div>
             </div>
-            <p class="footer-note"><?= e($site['footer_note'] ?? '') ?></p>
+            <p class="footer-note"><?= e($site['description'] ?? $site['footer_note'] ?? '') ?></p>
+            <p class="footer-note footer-note--muted"><?= e($site['footer_note'] ?? '') ?></p>
         </div>
 
-        <nav class="footer-nav" aria-label="Навигация в подвале">
+        <nav class="footer-col" aria-label="Навигация в подвале">
+            <p class="footer-col-title mono">Навигация</p>
             <?php foreach ($site['nav'] ?? [] as $item): ?>
                 <a href="<?= e($item['href'] ?? '/') ?>"><?= e($item['title'] ?? '') ?></a>
             <?php endforeach; ?>
         </nav>
 
-        <div class="footer-links">
+        <div class="footer-col">
+            <p class="footer-col-title mono">Каналы</p>
             <?php foreach (visible_links($links) as $link): ?>
                 <?php $icon = social_icon($link['accent'] ?? ''); ?>
                 <a class="footer-link" href="<?= e($link['url'] ?? '#') ?>" target="_blank" rel="noopener">
@@ -37,9 +40,22 @@
                             <?= e($link['badge'] ?? '') ?>
                         <?php endif; ?>
                     </span>
-                    <?= e($link['title'] ?? '') ?>
+                    <span>
+                        <?= e($link['title'] ?? '') ?>
+                        <?php if (!empty($link['subtitle'])): ?>
+                            <span class="footer-link-sub"><?= e($link['subtitle']) ?></span>
+                        <?php endif; ?>
+                    </span>
                 </a>
             <?php endforeach; ?>
+        </div>
+
+        <div class="footer-col">
+            <p class="footer-col-title mono">Сервис</p>
+            <a href="/contacts.php">Контакты</a>
+            <a href="/blog.php">Все новости</a>
+            <a href="/video.php">Все видео</a>
+            <a href="/brandbook.php">Брендбук</a>
         </div>
     </div>
 

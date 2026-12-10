@@ -1,0 +1,235 @@
+/* ============================================================
+   Страница контактов
+   Подключается только на /contacts.php после style.css
+   ============================================================ */
+
+.contacts-head {
+    padding-top: 72px;
+}
+
+.contacts-head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.contact-person {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.contact-person img,
+.contact-avatar-fallback {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.contact-avatar-fallback {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.contact-person strong {
+    display: block;
+    font-size: 18px;
+}
+
+.contact-person span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-handle {
+    margin-top: 4px;
+    color: var(--accent) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em;
+}
+
+.contacts-section {
+    padding-bottom: 72px;
+}
+
+.contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    border-color: #3d4d63;
+}
+
+.contact-card-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    padding: 22px;
+    color: var(--text);
+}
+
+.contact-card-main:hover {
+    color: var(--text);
+}
+
+.contact-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    color: #fff;
+}
+
+.contact-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.contact-icon.badge-telegram {
+    background: linear-gradient(145deg, #37aee2, #1e96c8);
+}
+
+.contact-icon.badge-youtube {
+    background: linear-gradient(145deg, #ff3b30, #d9001b);
+}
+
+.contact-card-main strong {
+    display: block;
+    font-size: 16px;
+}
+
+.contact-card-main span span,
+.contact-card-main > span:nth-child(2) span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.contact-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.contact-card:hover .contact-arrow {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+}
+
+.contact-copy {
+    margin: 0 16px 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.contact-copy:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.contacts-notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.contact-note {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: rgba(22, 27, 34, 0.55);
+}
+
+.contact-note p:first-child {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+}
+
+.contact-note h2 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.contact-note p:last-child {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* ---------- Тост ---------- */
+
+.bb-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 100;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #06121f;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bb-toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+    .contacts-head-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-grid,
+    .contacts-notes {
+        grid-template-columns: 1fr;
+    }
+}

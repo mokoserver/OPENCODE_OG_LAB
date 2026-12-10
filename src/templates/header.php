@@ -41,7 +41,7 @@ $avatar = avatar_path($profile['avatar'] ?? null);
             </span>
             <span class="brand-text">
                 <span class="brand-name"><?= e($profile['name'] ?? 'Олег Герман') ?></span>
-                <span class="brand-role"><?= e($profile['role'] ?? '') ?></span>
+                <span class="brand-role"><?= e($profile['role'] ?? '') ?> · @engeneer_13</span>
             </span>
         </a>
 
@@ -53,6 +53,15 @@ $avatar = avatar_path($profile['avatar'] ?? null);
                 </a>
             <?php endforeach; ?>
         </nav>
+
+        <div class="header-socials" aria-label="Соцсети">
+            <?php foreach (visible_links($links ?? []) as $link): ?>
+                <?php if (!in_array($link['accent'] ?? '', ['telegram', 'youtube'], true)): continue; endif; ?>
+                <a class="header-social badge-<?= e($link['accent'] ?? 'default') ?>" href="<?= e($link['url'] ?? '#') ?>" target="_blank" rel="noopener" aria-label="<?= e($link['title'] ?? '') ?>">
+                    <?= social_icon($link['accent'] ?? '') ?>
+                </a>
+            <?php endforeach; ?>
+        </div>
     </div>
 </header>
 

@@ -10,11 +10,11 @@ $links = data_load('links');
 $posts = data_load('posts');
 $videos = data_load('videos');
 
-$videoItems = $videos['items'] ?? [];
+$videoItems = long_videos($videos['items'] ?? []);
 
 $pageTitle = 'Видео — ' . ($site['title'] ?? 'Олег Герман');
-$pageDescription = 'Видео Олега Герман: разработки, оборудование, обзоры и процессы.';
-$active = '/video.php';
+$pageDescription = 'Длинные видео Олега Герман без Shorts: разработки, оборудование, обзоры и процессы.';
+$active = '/#feed';
 
 require SRC_ROOT . '/templates/header.php';
 ?>
@@ -24,8 +24,8 @@ require SRC_ROOT . '/templates/header.php';
         <p class="eyebrow mono">YouTube · @german.chanel</p>
         <h1>Видео</h1>
         <p class="page-lead">
-            Разработки и оборудование в видеоформате. Каждый ролик открывается на YouTube,
-            а обсуждение и материалы — в Telegram-канале.
+            Длинные видео без Shorts: разработки, оборудование и разборы.
+            Каждый ролик открывается на YouTube, а обсуждение и материалы — в Telegram.
         </p>
         <div class="page-meta mono">
             <span><?= e(count($videoItems)) ?> <?= e(plural_ru(count($videoItems), ['видео', 'видео', 'видео'])) ?></span>
@@ -47,7 +47,7 @@ require SRC_ROOT . '/templates/header.php';
             </div>
         <?php else: ?>
             <p class="empty">
-                Видео пока не загружены. Запустите <code>python scripts/build.py</code> — скрипт подтянет RSS канала.
+                Видео пока не загружены. Запустите <code>python scripts/build.py</code> — скрипт подтянет длинные видео с канала.
             </p>
         <?php endif; ?>
     </div>

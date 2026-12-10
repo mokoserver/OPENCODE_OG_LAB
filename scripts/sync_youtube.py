@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Синхронизация ленты YouTube-канала в data/videos.json.
+"""Синхронизация YouTube в data/videos.json — только длинные видео, без Shorts.
 
-Канал определяется по handle из data/sources.json, channel_id — автоматически
-со страницы канала. Данные берутся из публичного RSS-фида, без API-ключа.
+Основной источник — вкладка Videos канала (ytInitialData): оттуда берём
+videoRenderer с длительностью. Shorts лежат в shortsLockupViewModel и в RSS,
+поэтому RSS используем только как запасной вариант и отфильтровываем /shorts/.
 """
 
 from __future__ import annotations
@@ -59,32 +60,271 @@ def resolve_channel_id(handle: str) -> str:
     url = f"https://www.youtube.com/{handle}"
     html = fetch(url).decode("utf-8", errors="replace")
 
-    patterns = (
+    for pattern in (
         r'"channelId":"(UC[\w-]{22})"',
         r'<meta itemprop="channelId" content="(UC[\w-]{22})"',
         r"channel_id=(UC[\w-]{22})",
-    )
-    for pattern in patterns:
+    ):
         match = re.search(pattern, html)
         if match:
             return match.group(1)
     return ""
 
 
-def parse_feed(xml_bytes: bytes) -> list[dict]:
+def extract_initial_data(html: str) -> dict | None:
+    marker = "var ytInitialData = "
+    start = html.find(marker)
+    if start < 0:
+        return None
+
+    cursor = start + len(marker)
+    start_brace = html.find("{", cursor)
+    if start_brace < 0:
+        return None
+
+    depth = 0
+    in_string = False
+    escaped = False
+    for pos in range(start_brace, len(html)):
+        ch = html[pos]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    return json.loads(html[start_brace : pos + 1])
+                except json.JSONDecodeError:
+                    return None
+    return None
+
+
+def text_of(node: object) -> str:
+    if isinstance(node, dict):
+        simple = node.get("simpleText")
+        if isinstance(simple, str):
+            return simple
+        runs = node.get("runs")
+        if isinstance(runs, list):
+            return "".join(
+                str(run.get("text", "")) for run in runs if isinstance(run, dict)
+            )
+    return ""
+
+
+def clean_thumbnail(urls: list[str], video_id: str) -> str:
+    for candidate in reversed(urls):
+        clean = candidate.split("?", 1)[0]
+        if "/vi/" in clean:
+            return clean
+    return f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
+
+
+def collect_renderers(node: object, out: list[dict]) -> None:
+    if isinstance(node, dict):
+        renderer = node.get("videoRenderer")
+        if isinstance(renderer, dict) and renderer.get("videoId"):
+            out.append(renderer)
+        for value in node.values():
+            collect_renderers(value, out)
+    elif isinstance(node, list):
+        for item in node:
+            collect_renderers(item, out)
+
+
+def collect_lockups(node: object, out: list[dict]) -> None:
+    if isinstance(node, dict):
+        lockup = node.get("lockupViewModel")
+        if isinstance(lockup, dict):
+            out.append(lockup)
+        for value in node.values():
+            collect_lockups(value, out)
+    elif isinstance(node, list):
+        for item in node:
+            collect_lockups(item, out)
+
+
+def parse_lockup(lockup: dict) -> dict | None:
+    video_id = str(lockup.get("contentId", ""))
+    content_type = str(lockup.get("contentType", ""))
+    if not video_id:
+        return None
+
+    image_block = lockup.get("contentImage", {})
+    thumb_model = image_block.get("thumbnailViewModel", {}) if isinstance(image_block, dict) else {}
+    sources = []
+    image = thumb_model.get("image", {}) if isinstance(thumb_model, dict) else {}
+    if isinstance(image, dict):
+        sources = image.get("sources", []) or []
+
+    thumb_urls = [
+        str(src.get("url", ""))
+        for src in sources
+        if isinstance(src, dict) and src.get("url")
+    ]
+
+    duration = ""
+    for overlay in thumb_model.get("overlays", []) or []:
+        if not isinstance(overlay, dict):
+            continue
+        bottom = overlay.get("thumbnailBottomOverlayViewModel", {})
+        if not isinstance(bottom, dict):
+            continue
+        for badge in bottom.get("badges", []) or []:
+            if isinstance(badge, dict):
+                model = badge.get("thumbnailBadgeViewModel", {})
+                if isinstance(model, dict) and model.get("text"):
+                    duration = str(model["text"]).strip()
+                    break
+        if duration:
+            break
+
+    metadata = lockup.get("metadata", {})
+    metadata_model = (
+        metadata.get("lockupMetadataViewModel", {}) if isinstance(metadata, dict) else {}
+    )
+    title_block = metadata_model.get("title", {}) if isinstance(metadata_model, dict) else {}
+    title = str(title_block.get("content", "")).strip() if isinstance(title_block, dict) else ""
+
+    views = ""
+    published_text = ""
+    rows_block = metadata_model.get("metadata", {}) if isinstance(metadata_model, dict) else {}
+    rows_model = rows_block.get("contentMetadataViewModel", {}) if isinstance(rows_block, dict) else {}
+    rows = rows_model.get("metadataRows", []) if isinstance(rows_model, dict) else []
+    parts: list[dict] = []
+    for row in rows or []:
+        if isinstance(row, dict):
+            parts.extend(p for p in row.get("metadataParts", []) or [] if isinstance(p, dict))
+    if parts:
+        first = parts[0].get("text", {}) if isinstance(parts[0], dict) else {}
+        if isinstance(first, dict):
+            views = str(first.get("accessibilityLabel") or first.get("content") or "").strip()
+    if len(parts) > 1:
+        second = parts[1].get("text", {}) if isinstance(parts[1], dict) else {}
+        if isinstance(second, dict):
+            published_text = str(second.get("content") or "").strip()
+
+    return {
+        "id": video_id,
+        "content_type": content_type,
+        "title": title,
+        "duration": duration,
+        "views": views,
+        "published_text": published_text,
+        "thumbnail": clean_thumbnail(thumb_urls, video_id),
+    }
+
+
+def parse_videos_tab(html: str) -> list[dict]:
+    data = extract_initial_data(html)
+    if not data:
+        return []
+
+    # Новый формат страницы: lockupViewModel (30 элементов).
+    lockups: list[dict] = []
+    collect_lockups(data, lockups)
+
+    videos: list[dict] = []
+    seen: set[str] = set()
+    for lockup in lockups:
+        parsed = parse_lockup(lockup)
+        if not parsed or not parsed["duration"]:
+            continue
+        if parsed["content_type"] not in ("", "LOCKUP_CONTENT_TYPE_VIDEO"):
+            continue
+        if parsed["id"] in seen:
+            continue
+        seen.add(parsed["id"])
+        videos.append(
+            {
+                "id": parsed["id"],
+                "url": f"https://www.youtube.com/watch?v={parsed['id']}",
+                "title": parsed["title"],
+                "date": "",
+                "published_text": parsed["published_text"],
+                "duration": parsed["duration"],
+                "views": parsed["views"],
+                "thumbnail": parsed["thumbnail"],
+                "description": "",
+                "is_short": False,
+            }
+        )
+
+    if videos:
+        return videos
+
+    # Старый формат: videoRenderer.
+    renderers: list[dict] = []
+    collect_renderers(data, renderers)
+
+    videos: list[dict] = []
+    seen: set[str] = set()
+    for renderer in renderers:
+        video_id = str(renderer.get("videoId", ""))
+        if not video_id or video_id in seen:
+            continue
+
+        duration = text_of(renderer.get("lengthText"))
+        if not duration:
+            # Без длительности это не обычное видео из вкладки Videos.
+            continue
+
+        seen.add(video_id)
+
+        thumb_urls: list[str] = []
+        thumbs = renderer.get("thumbnail", {})
+        if isinstance(thumbs, dict):
+            for thumb in thumbs.get("thumbnails", []) or []:
+                if isinstance(thumb, dict) and thumb.get("url"):
+                    thumb_urls.append(str(thumb["url"]))
+
+        videos.append(
+            {
+                "id": video_id,
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "title": text_of(renderer.get("title")).strip(),
+                "date": "",
+                "published_text": text_of(renderer.get("publishedTimeText")).strip(),
+                "duration": duration.strip(),
+                "views": text_of(renderer.get("viewCountText")).strip(),
+                "thumbnail": clean_thumbnail(thumb_urls, video_id),
+                "description": "",
+                "is_short": False,
+            }
+        )
+
+    return videos
+
+
+def parse_feed(xml_bytes: bytes) -> tuple[list[dict], int]:
     root = ET.fromstring(xml_bytes)
     videos: list[dict] = []
+    excluded = 0
 
     for entry in root.findall("atom:entry", NAMESPACES):
         video_id = entry.findtext("yt:videoId", default="", namespaces=NAMESPACES)
         if not video_id:
             continue
 
-        title = entry.findtext("atom:title", default="", namespaces=NAMESPACES)
-        published = entry.findtext("atom:published", default="", namespaces=NAMESPACES)
-
         link_el = entry.find("atom:link", NAMESPACES)
-        url = link_el.get("href") if link_el is not None else f"https://www.youtube.com/watch?v={video_id}"
+        url = (
+            link_el.get("href")
+            if link_el is not None
+            else f"https://www.youtube.com/watch?v={video_id}"
+        )
+        if "/shorts/" in url:
+            excluded += 1
+            continue
 
         thumb_el = entry.find("media:group/media:thumbnail", NAMESPACES)
         thumbnail = (
@@ -93,53 +333,82 @@ def parse_feed(xml_bytes: bytes) -> list[dict]:
             else f"https://i.ytimg.com/vi/{video_id}/hqdefault.jpg"
         )
 
-        description = entry.findtext(
-            "media:group/media:description", default="", namespaces=NAMESPACES
-        )
-
         videos.append(
             {
                 "id": video_id,
-                "url": url,
-                "title": title.strip(),
-                "date": published,
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "title": (entry.findtext("atom:title", default="", namespaces=NAMESPACES) or "").strip(),
+                "date": entry.findtext("atom:published", default="", namespaces=NAMESPACES),
+                "published_text": "",
+                "duration": "",
+                "views": "",
                 "thumbnail": thumbnail,
-                "description": (description or "").strip(),
+                "description": (
+                    entry.findtext(
+                        "media:group/media:description",
+                        default="",
+                        namespaces=NAMESPACES,
+                    )
+                    or ""
+                ).strip(),
+                "is_short": False,
             }
         )
 
     videos.sort(key=lambda item: item["date"], reverse=True)
-    return videos
+    return videos, excluded
 
 
 def sync() -> int:
     config = load_config()
     handle = config.get("handle", "@german.chanel")
+    if not handle.startswith("@"):
+        handle = f"@{handle}"
     limit = int(config.get("limit", 30))
     channel_id = (config.get("channel_id") or "").strip()
 
+    videos: list[dict] = []
+    excluded_shorts = 0
+    source = ""
+
     try:
-        if not channel_id:
-            channel_id = resolve_channel_id(handle)
-        if not channel_id:
-            print("[youtube] не удалось определить channel_id", file=sys.stderr)
-            return 1
+        videos_url = f"https://www.youtube.com/{handle}/videos"
+        html = fetch(videos_url).decode("utf-8", errors="replace")
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        (CACHE_DIR / "youtube-videos.html").write_text(html, encoding="utf-8")
 
-        feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
-        xml_bytes = fetch(feed_url)
+        videos = parse_videos_tab(html)
+        source = videos_url
     except (urllib.error.URLError, TimeoutError) as exc:
-        print(f"[youtube] ошибка загрузки: {exc}", file=sys.stderr)
-        return 1
+        print(f"[youtube] вкладка Videos недоступна: {exc}", file=sys.stderr)
 
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    (CACHE_DIR / "youtube.xml").write_bytes(xml_bytes)
+    if len(videos) < 3:
+        try:
+            if not channel_id:
+                channel_id = resolve_channel_id(handle)
+            if not channel_id:
+                print("[youtube] не удалось определить channel_id", file=sys.stderr)
+                return 1
 
-    videos = parse_feed(xml_bytes)[:limit]
+            feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
+            xml_bytes = fetch(feed_url)
+            (CACHE_DIR / "youtube.xml").write_bytes(xml_bytes)
+            rss_videos, excluded_shorts = parse_feed(xml_bytes)
+            if len(rss_videos) > len(videos):
+                videos = rss_videos
+            source = feed_url
+        except (urllib.error.URLError, TimeoutError, ET.ParseError) as exc:
+            print(f"[youtube] RSS недоступен: {exc}", file=sys.stderr)
+            if not videos:
+                return 1
+
+    videos = videos[:limit]
     payload = {
-        "source": feed_url,
+        "source": source,
         "channel_id": channel_id,
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(videos),
+        "shorts_excluded": excluded_shorts,
         "items": videos,
     }
 
@@ -147,7 +416,7 @@ def sync() -> int:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[youtube] сохранено видео: {len(videos)} -> {OUT_FILE.relative_to(ROOT)}")
+    print(f"[youtube] сохранено длинных видео: {len(videos)} -> {OUT_FILE.relative_to(ROOT)}")
     return 0
 
 

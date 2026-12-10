@@ -152,7 +152,8 @@ a:hover {
 .brand-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    min-width: 0;
+    line-height: 1.2;
 }
 
 .brand-name {
@@ -161,8 +162,48 @@ a:hover {
 }
 
 .brand-role {
-    font-size: 12px;
+    max-width: 280px;
+    overflow: hidden;
     color: var(--muted);
+    font-size: 11.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.header-socials {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+    margin-left: 8px;
+}
+
+.header-social {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.header-social svg {
+    width: 19px;
+    height: 19px;
+}
+
+.header-social:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+    color: #fff;
+}
+
+.header-social.badge-telegram {
+    background: linear-gradient(145deg, #37aee2, #1e96c8);
+}
+
+.header-social.badge-youtube {
+    background: linear-gradient(145deg, #ff3b30, #d9001b);
 }
 
 .nav {
@@ -681,6 +722,18 @@ a:hover {
     text-transform: uppercase;
 }
 
+.video-duration {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(6, 10, 16, 0.82);
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+}
+
 /* ---------- Карточки ссылок ---------- */
 
 .link-card {
@@ -719,27 +772,27 @@ a:hover {
 }
 
 .link-badge.badge-telegram {
-    border: 1px solid rgba(42, 171, 238, 0.35);
-    background: rgba(42, 171, 238, 0.14);
-    color: #5cc4f5;
+    border: 1px solid transparent;
+    background: linear-gradient(145deg, #37aee2, #1e96c8);
+    color: #fff;
 }
 
 .link-badge.badge-youtube {
-    border: 1px solid rgba(255, 77, 77, 0.35);
-    background: rgba(255, 77, 77, 0.14);
-    color: #ff7b7b;
+    border: 1px solid transparent;
+    background: linear-gradient(145deg, #ff3b30, #d9001b);
+    color: #fff;
 }
 
 .link-badge.badge-facebook {
-    border: 1px solid rgba(66, 103, 178, 0.4);
-    background: rgba(66, 103, 178, 0.16);
-    color: #8aa9e8;
+    border: 1px solid transparent;
+    background: #1877f2;
+    color: #fff;
 }
 
 .link-badge.badge-instagram {
-    border: 1px solid rgba(225, 48, 108, 0.35);
-    background: rgba(225, 48, 108, 0.14);
-    color: #f280aa;
+    border: 1px solid transparent;
+    background: linear-gradient(145deg, #f9ce34, #ee2a7b 55%, #6228d7);
+    color: #fff;
 }
 
 .link-badge.badge-default {
@@ -835,7 +888,7 @@ a:hover {
 
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-columns: 1.5fr 0.8fr 1.1fr 0.8fr;
     gap: 40px;
     padding-bottom: 32px;
 }
@@ -858,8 +911,44 @@ a:hover {
 .footer-note {
     margin: 16px 0 0;
     max-width: 42ch;
+    color: var(--text);
+    font-size: 14px;
+}
+
+.footer-note--muted {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.footer-col-title {
+    margin: 4px 0 6px;
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.footer-col > a {
     color: var(--muted);
     font-size: 14px;
+}
+
+.footer-col > a:hover {
+    color: var(--text);
+}
+
+.footer-link-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
 }
 
 .footer-nav,

@@ -1,0 +1,474 @@
+/* ============================================================
+   Главная: PCB-hero и табы потока
+   Подключается только на / после style.css
+   ============================================================ */
+
+/* ---------- Hero: печатная плата ---------- */
+
+.hero--pcb {
+    position: relative;
+    overflow: hidden;
+    padding: 84px 0 72px;
+    isolation: isolate;
+}
+
+#pcb-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), #000 58%);
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.5), #000 58%);
+}
+
+.hero--pcb .hero-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+}
+
+.hero--pcb .hero-title {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    letter-spacing: -0.045em;
+}
+
+.hero-board-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-board {
+    position: relative;
+    width: min(430px, 100%);
+    aspect-ratio: 1.22;
+    padding: 34px;
+    border: 1px solid rgba(78, 161, 255, 0.28);
+    border-radius: 22px;
+    background:
+        radial-gradient(420px 220px at 85% -10%, rgba(78, 161, 255, 0.14), transparent 65%),
+        linear-gradient(160deg, #0c2b23, #081f2a 72%);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: rotate(1.2deg);
+}
+
+.hero-board::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed rgba(159, 208, 255, 0.22);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.board-silkscreen {
+    position: absolute;
+    z-index: 3;
+    color: rgba(230, 237, 243, 0.72);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.board-silkscreen--tl {
+    top: 16px;
+    left: 20px;
+}
+
+.board-silkscreen--br {
+    right: 20px;
+    bottom: 44px;
+    color: #f0a43a;
+}
+
+.board-silkscreen--bl {
+    left: 20px;
+    bottom: 44px;
+}
+
+.board-node {
+    position: absolute;
+    z-index: 4;
+    left: var(--x);
+    top: var(--y);
+    padding: 6px 10px;
+    border: 1px solid rgba(159, 208, 255, 0.55);
+    border-radius: 999px;
+    background: rgba(6, 18, 22, 0.85);
+    color: #9fd0ff;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.board-node::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -9px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-50%);
+}
+
+.board-node:hover,
+.board-node:focus-visible,
+.board-node.is-on {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #06121f;
+    box-shadow: 0 0 0 5px rgba(78, 161, 255, 0.18);
+    outline: none;
+}
+
+.board-node.is-on::before {
+    background: #fff;
+}
+
+.chip {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 52%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -54%);
+}
+
+.chip-body {
+    position: absolute;
+    inset: 12%;
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgba(159, 208, 255, 0.35);
+    border-radius: 16px;
+    background: #050b10;
+}
+
+.chip-body img,
+.chip-fallback {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chip-fallback {
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.chip-pins {
+    position: absolute;
+    top: 16%;
+    bottom: 16%;
+    width: 12%;
+    background: repeating-linear-gradient(
+        180deg,
+        #8fb8dd 0 5px,
+        transparent 5px 13px
+    );
+    opacity: 0.75;
+}
+
+.chip-pins--left {
+    left: 0;
+}
+
+.chip-pins--right {
+    right: 0;
+}
+
+.chip-dot {
+    position: absolute;
+    z-index: 2;
+    left: 24%;
+    top: 24%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f0a43a;
+    box-shadow: 0 0 0 3px rgba(240, 164, 58, 0.18);
+}
+
+.chip-label {
+    position: absolute;
+    left: 50%;
+    bottom: -2%;
+    color: rgba(230, 237, 243, 0.8);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.board-readout {
+    position: absolute;
+    right: 20px;
+    bottom: 16px;
+    left: 20px;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(159, 208, 255, 0.18);
+    color: #9fd0ff;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ---------- Табы потока ---------- */
+
+.feed-section {
+    padding-top: 72px;
+}
+
+.feed-hint {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.feed-tabs {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(22, 27, 34, 0.45);
+    overflow: hidden;
+}
+
+.feed-tabbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(13, 17, 23, 0.55);
+}
+
+.feed-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 15px 9px 10px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.feed-tab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.feed-tab.is-active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #06121f;
+}
+
+.feed-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.feed-tab-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.feed-tab-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.feed-tab-icon.badge-telegram {
+    background: linear-gradient(145deg, #37aee2, #1e96c8);
+}
+
+.feed-tab-icon.badge-youtube {
+    background: linear-gradient(145deg, #ff3b30, #d9001b);
+}
+
+.feed-tab-icon--plain {
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--accent);
+}
+
+.feed-tab.is-active .feed-tab-icon--plain {
+    border-color: rgba(6, 18, 31, 0.35);
+    background: rgba(6, 18, 31, 0.14);
+    color: #06121f;
+}
+
+.feed-tab-count {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: inherit;
+    font-size: 10px;
+    opacity: 0.85;
+}
+
+.feed-tab.is-active .feed-tab-count {
+    background: rgba(6, 18, 31, 0.16);
+}
+
+.feed-panel {
+    padding: 24px;
+}
+
+.feed-panel.is-active {
+    animation: feed-in 0.25s ease;
+}
+
+.feed-panel[hidden] {
+    display: none;
+}
+
+@keyframes feed-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.feed-more {
+    margin: 20px 0 0;
+    text-align: right;
+    font-size: 14px;
+}
+
+.feed-more a:hover {
+    text-decoration: underline;
+}
+
+.grid-videos--home {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-projects-home {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--panel-2);
+}
+
+.project-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.65) brightness(0.88);
+    transition: transform 0.3s ease, filter 0.25s ease;
+}
+
+.project-card:hover .project-cover img {
+    filter: saturate(1) brightness(1);
+    transform: scale(1.04);
+}
+
+.project-num {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 7px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(13, 17, 23, 0.78);
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.about-section {
+    padding-top: 24px;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+    .hero--pcb .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .grid-videos--home {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-projects-home {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .hero--pcb {
+        padding: 52px 0 48px;
+    }
+
+    .hero-board {
+        width: min(360px, 100%);
+    }
+
+    .feed-panel {
+        padding: 16px;
+    }
+
+    .feed-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    .feed-tab-count {
+        display: none;
+    }
+
+    .grid-videos--home,
+    .grid-projects-home {
+        grid-template-columns: 1fr;
+    }
+
+    .feed-hint {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feed-panel.is-active {
+        animation: none;
+    }
+}
