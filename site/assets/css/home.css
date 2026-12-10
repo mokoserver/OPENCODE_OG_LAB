@@ -8,7 +8,7 @@
 .hero--pcb {
     position: relative;
     overflow: hidden;
-    padding: 64px 0 56px;
+    padding: 44px 0 40px;
     isolation: isolate;
 }
 
@@ -53,62 +53,146 @@
     margin: 0 auto;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
 .hero-switch {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    max-width: 640px;
-    margin: 34px auto 0;
+    gap: 16px;
+    max-width: 680px;
+    margin: 0 auto;
     text-align: left;
 }
 
+/* Кнопка-модуль СВЧ: подложка, шелкография, крепёж, золотой край */
 .hero-switch-btn {
+    position: relative;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 14px;
-    padding: 18px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: rgba(13, 17, 23, 0.78);
-    color: var(--text);
+    padding: 16px 18px 0;
+    overflow: hidden;
+    border: 1px solid rgba(217, 164, 65, 0.45);
+    border-radius: 14px;
+    color: #eef4fb;
     font: inherit;
     text-align: left;
     cursor: pointer;
-    backdrop-filter: blur(8px);
-    transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hero-switch-btn--rf {
+    background:
+        repeating-linear-gradient(90deg, rgba(217, 164, 65, 0.07) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(159, 208, 255, 0.05) 0 1px, transparent 1px 26px),
+        linear-gradient(150deg, #0e3d5c, #071a29 78%);
+}
+
+.hero-switch-btn--blog {
+    background:
+        repeating-linear-gradient(90deg, rgba(217, 164, 65, 0.07) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(0deg, rgba(159, 255, 210, 0.045) 0 1px, transparent 1px 26px),
+        linear-gradient(150deg, #0b3527, #051f17 78%);
+}
+
+.hero-switch-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12px 12px, #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 12px) 12px, #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at 12px calc(100% - 26px), #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 12px) calc(100% - 26px), #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px);
 }
 
 .hero-switch-btn:hover {
     transform: translateY(-2px);
-    border-color: #3d4d63;
+    border-color: rgba(217, 164, 65, 0.85);
 }
 
 .hero-switch-btn.is-active {
-    border-color: var(--accent);
-    background: rgba(78, 161, 255, 0.1);
-    box-shadow: 0 0 0 1px var(--accent) inset;
+    border-color: #d9a441;
+    box-shadow:
+        0 0 0 1px #d9a441 inset,
+        0 14px 34px rgba(0, 0, 0, 0.35);
 }
 
-.hero-switch-icon {
+.rf-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+}
+
+.rf-silkscreen {
+    color: rgba(238, 244, 251, 0.78);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.rf-led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #39505a;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.hero-switch-btn.is-active .rf-led {
+    background: #57ff9a;
+    box-shadow: 0 0 10px rgba(87, 255, 154, 0.85);
+    animation: rf-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes rf-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+.rf-main {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 16px;
+}
+
+.rf-icon {
     flex: 0 0 auto;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 16px;
+    width: 54px;
+    height: 54px;
+    border: 1px solid rgba(217, 164, 65, 0.65);
+    border-radius: 12px;
     color: #fff;
+    box-shadow: inset 0 0 0 3px rgba(6, 10, 16, 0.35);
 }
 
-.hero-switch-icon svg {
-    width: 26px;
-    height: 26px;
+.rf-icon svg {
+    width: 27px;
+    height: 27px;
 }
 
-.hero-switch-icon.badge-telegram {
+.rf-icon.badge-telegram {
     background: linear-gradient(145deg, #37aee2, #1e96c8);
 }
 
-.hero-switch-icon.badge-youtube {
+.rf-icon.badge-youtube {
     background: linear-gradient(145deg, #ff3b30, #d9001b);
 }
 
@@ -119,24 +203,28 @@
 }
 
 .hero-switch-body strong {
-    font-size: 17px;
+    font-size: 18px;
+    letter-spacing: 0.01em;
 }
 
 .hero-switch-body span {
-    color: var(--muted);
+    color: rgba(238, 244, 251, 0.72);
     font-size: 12.5px;
     line-height: 1.4;
 }
 
-.hero-switch-arrow {
-    margin-left: auto;
-    color: var(--accent);
-    font-size: 18px;
-    transition: transform 0.15s ease;
-}
-
-.hero-switch-btn:hover .hero-switch-arrow {
-    transform: translateY(2px);
+.rf-edge {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 13px;
+    margin: 2px -18px 0;
+    border-top: 1px solid rgba(217, 164, 65, 0.5);
+    background: repeating-linear-gradient(
+        90deg,
+        #d9a441 0 11px,
+        rgba(217, 164, 65, 0.14) 11px 17px
+    );
 }
 
 .feed-switch-mini {

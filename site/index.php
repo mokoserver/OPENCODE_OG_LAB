@@ -33,7 +33,7 @@ require SRC_ROOT . '/templates/header.php';
 
         <div class="hero-switch" role="group" aria-label="Что показать в ленте">
             <button
-                class="hero-switch-btn hero-switch-btn--rf is-active"
+                class="hero-switch-btn hero-switch-btn--rf<?= $feedMode === 'video' ? ' is-active' : '' ?>"
                 type="button"
                 data-feed-switch="video"
                 aria-pressed="<?= $feedMode === 'video' ? 'true' : 'false' ?>"
