@@ -30,6 +30,27 @@ require SRC_ROOT . '/templates/header.php';
         <h1 class="visually-hidden">Олег Герман — инженер-разработчик</h1>
 
         <div class="hero-switch" role="group" aria-label="Что показать в ленте">
+            <div class="hero-switch-info">
+                <svg class="rf-bg" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs>
+                        <pattern id="vias-info" width="14" height="12" patternUnits="userSpaceOnUse">
+                            <circle cx="7" cy="6" r="2.2" fill="#d9a441"/>
+                        </pattern>
+                    </defs>
+                    <path d="M196 14h56v12h-38v12h38" fill="none" stroke="#d9a441" stroke-width="2" opacity="0.7"/>
+                    <path d="M252 38v20" stroke="#d9a441" stroke-width="2" opacity="0.7"/>
+                    <circle cx="252" cy="62" r="3.2" fill="#d9a441"/>
+                    <path d="M18 44h46v18" fill="none" stroke="#5b8db8" stroke-width="1.6" opacity="0.5"/>
+                    <path d="M18 138h284" stroke="#c97e3f" stroke-width="2.4" opacity="0.65"/>
+                    <circle cx="74" cy="138" r="3.2" fill="#d9a441"/>
+                    <circle cx="146" cy="138" r="3.2" fill="#d9a441"/>
+                    <circle cx="232" cy="138" r="2.8" fill="#d9a441"/>
+                    <rect x="0" y="174" width="320" height="12" fill="url(#vias-info)" opacity="0.5"/>
+                </svg>
+                <strong>Инженерия, которую видно</strong>
+                <span>Разработки, оборудование и процесс без воды: заметки — в Telegram, видео — на YouTube.</span>
+            </div>
+
             <button
                 class="hero-switch-btn hero-switch-btn--rf<?= $feedMode === 'video' ? ' is-active' : '' ?>"
                 type="button"

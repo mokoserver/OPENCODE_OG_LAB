@@ -65,11 +65,57 @@
 
 .hero-switch {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    max-width: 560px;
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 12px;
+    max-width: 880px;
     margin: 0 auto;
     text-align: left;
+}
+
+.hero-switch-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 20px;
+    overflow: hidden;
+    border: 1px solid rgba(217, 164, 65, 0.35);
+    border-radius: 14px;
+    background:
+        repeating-linear-gradient(90deg, rgba(217, 164, 65, 0.06) 0 1px, transparent 1px 26px),
+        linear-gradient(150deg, #142434, #0a141f 78%);
+    color: #eef4fb;
+}
+
+.hero-switch-info::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12px 12px, #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 12px) 12px, #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at 12px calc(100% - 12px), #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px),
+        radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #0a0f14 0 3.5px, #c8ccd2 4px 5.5px, transparent 6px);
+}
+
+.hero-switch-info strong,
+.hero-switch-info span {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-switch-info strong {
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+}
+
+.hero-switch-info span {
+    color: rgba(238, 244, 251, 0.72);
+    font-size: 12.5px;
+    line-height: 1.45;
 }
 
 /* Кнопка-модуль СВЧ: подложка, шелкография, крепёж, золотой край */
