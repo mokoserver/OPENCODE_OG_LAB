@@ -127,41 +127,6 @@
         0 14px 34px rgba(0, 0, 0, 0.35);
 }
 
-.rf-top {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 16px;
-}
-
-.rf-silkscreen {
-    color: rgba(238, 244, 251, 0.78);
-    font-size: 9px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-.rf-led {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #39505a;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
-}
-
-.hero-switch-btn.is-active .rf-led {
-    background: #57ff9a;
-    box-shadow: 0 0 10px rgba(87, 255, 154, 0.85);
-    animation: rf-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes rf-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
-}
-
 .rf-main {
     position: relative;
     z-index: 1;
@@ -203,8 +168,9 @@
 }
 
 .hero-switch-body strong {
-    font-size: 18px;
+    font-size: 16px;
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 
 .hero-switch-body span {
@@ -223,7 +189,7 @@
 }
 
 .rf-main {
-    margin-bottom: 56px;
+    margin-bottom: 26px;
 }
 
 .feed-panel[hidden] {
