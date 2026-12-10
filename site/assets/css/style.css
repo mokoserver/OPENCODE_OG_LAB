@@ -779,6 +779,243 @@ a:hover {
     line-height: 1.55;
 }
 
+/* ---------- Лента Telegram (блог) ---------- */
+
+.tg-feed-wrap {
+    max-width: 780px;
+}
+
+.tg-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.tg-post {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.tg-post-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.tg-post-avatar {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tg-post-author {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.tg-post-author strong {
+    font-size: 15px;
+}
+
+.tg-post-author span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tg-post-time {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tg-post-text {
+    margin: 0 0 14px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.tg-post-text--muted {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.tg-gallery {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tg-gallery--1 {
+    grid-template-columns: 1fr;
+}
+
+.tg-gallery--2,
+.tg-gallery--3,
+.tg-gallery--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tg-gallery--3 .tg-gallery-item:first-child,
+.tg-gallery--4 .tg-gallery-item:first-child {
+    grid-column: span 2;
+}
+
+.tg-gallery-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--panel-2);
+}
+
+.tg-gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.tg-gallery--1 .tg-gallery-item img {
+    max-height: 520px;
+}
+
+.tg-gallery-item:hover img {
+    transform: scale(1.02);
+}
+
+.tg-gallery-item.is-broken {
+    min-height: 160px;
+    background: repeating-linear-gradient(45deg, #141a23, #141a23 10px, #161d27 10px, #161d27 20px);
+}
+
+.tg-gallery-item.is-broken img {
+    opacity: 0;
+}
+
+.tg-gallery-more {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    background: rgba(6, 10, 16, 0.82);
+    color: #fff;
+    font-size: 11px;
+}
+
+.tg-video-placeholder {
+    position: relative;
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    min-height: 180px;
+    margin-bottom: 14px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.tg-video-placeholder .play-badge {
+    position: static;
+    transform: none;
+    margin-bottom: 4px;
+}
+
+.tg-post-docs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.tg-doc {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.tg-doc:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.tg-doc-badge {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    min-width: 52px;
+    height: 44px;
+    padding: 0 10px;
+    border: 1px solid rgba(78, 161, 255, 0.35);
+    border-radius: 10px;
+    background: rgba(78, 161, 255, 0.12);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.tg-doc-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tg-doc-name {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tg-doc-extra {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tg-doc-arrow {
+    margin-left: auto;
+    color: var(--muted);
+}
+
+.tg-post-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.tg-post-foot a {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tg-post-foot a:hover {
+    text-decoration: underline;
+}
+
 /* ---------- Пагинация ---------- */
 
 .pagination {

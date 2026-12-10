@@ -152,8 +152,16 @@ def main() -> int:
             remote = posixpath.join(remote_root, relative)
             try:
                 ensure_dir(sftp, posixpath.dirname(remote), created)
-                sftp.put(str(local), remote)
                 size = local.stat().st_size
+                try:
+                    if sftp.stat(remote).st_size == size:
+                        uploaded += 1
+                        total_bytes += size
+                        print(f"  = {relative} (без изменений)")
+                        continue
+                except FileNotFoundError:
+                    pass
+                sftp.put(str(local), remote)
                 total_bytes += size
                 uploaded += 1
                 print(f"  + {relative} ({size} Б)")

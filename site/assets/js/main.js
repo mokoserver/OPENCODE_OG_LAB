@@ -47,11 +47,11 @@
     }
 
     // Если превью не загрузилось — не показываем битую картинку.
-    document.querySelectorAll('.post-media img, .video-media img').forEach((img) => {
+    document.querySelectorAll('.post-media img, .video-media img, .tg-gallery-item img').forEach((img) => {
         img.addEventListener(
             'error',
             () => {
-                const media = img.closest('.post-media, .video-media');
+                const media = img.closest('.post-media, .video-media, .tg-gallery-item');
                 if (media) {
                     media.classList.add('is-broken');
                 }

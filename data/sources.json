@@ -1,7 +1,8 @@
 {
   "telegram": {
     "channel": "engeneer_13",
-    "limit": 60
+    "limit": 24,
+    "media_per_post": 4
   },
   "youtube": {
     "handle": "@german.chanel",
