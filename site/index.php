@@ -36,6 +36,36 @@ require SRC_ROOT . '/templates/header.php';
                 data-feed-switch="video"
                 aria-pressed="<?= $feedMode === 'video' ? 'true' : 'false' ?>"
             >
+                <svg class="rf-bg" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs>
+                        <pattern id="vias-video" width="14" height="12" patternUnits="userSpaceOnUse">
+                            <circle cx="7" cy="6" r="2.2" fill="#d9a441"/>
+                        </pattern>
+                    </defs>
+                    <path d="M196 14h56v12h-38v12h38" fill="none" stroke="#d9a441" stroke-width="2" opacity="0.75"/>
+                    <path d="M252 38v20" stroke="#d9a441" stroke-width="2" opacity="0.75"/>
+                    <circle cx="252" cy="62" r="3.2" fill="#d9a441"/>
+                    <path d="M18 44h46v18" fill="none" stroke="#5b8db8" stroke-width="1.6" opacity="0.55"/>
+                    <circle cx="64" cy="66" r="3" fill="#5b8db8" opacity="0.7"/>
+                    <path d="M286 62v76" stroke="#5b8db8" stroke-width="1.6" opacity="0.55"/>
+                    <path d="M18 138h284" stroke="#c97e3f" stroke-width="2.4" opacity="0.8"/>
+                    <circle cx="74" cy="138" r="11" fill="rgba(8,18,28,0.45)" stroke="#c97e3f" stroke-width="5"/>
+                    <circle cx="74" cy="138" r="11" fill="none" stroke="#e8a35c" stroke-width="5" stroke-dasharray="3 5"/>
+                    <rect x="136" y="116" width="20" height="24" rx="2" fill="#17456e" stroke="#c8ccd2" stroke-width="1.3"/>
+                    <ellipse cx="146" cy="116.5" rx="10" ry="3" fill="#c8ccd2"/>
+                    <path d="M136 126h20" stroke="#e6edf3" stroke-width="2.4"/>
+                    <circle cx="146" cy="138" r="3.4" fill="#d9a441"/>
+                    <rect x="214" y="114" width="36" height="22" rx="1.5" fill="#101418" stroke="#8b98a9" stroke-width="1.2"/>
+                    <path d="M222 136v5M232 136v5M242 136v5" stroke="#c8ccd2" stroke-width="1.8"/>
+                    <circle cx="222" cy="138" r="2.6" fill="#d9a441"/>
+                    <circle cx="232" cy="138" r="2.6" fill="#d9a441"/>
+                    <circle cx="242" cy="138" r="2.6" fill="#d9a441"/>
+                    <circle cx="221" cy="120" r="1.6" fill="#d9a441"/>
+                    <text x="74" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#dbeafe" opacity="0.72">TOROID</text>
+                    <text x="146" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#dbeafe" opacity="0.72">470µF</text>
+                    <text x="232" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#dbeafe" opacity="0.72">MMIC</text>
+                    <rect x="0" y="174" width="320" height="12" fill="url(#vias-video)" opacity="0.5"/>
+                </svg>
                 <span class="rf-top">
                     <span class="rf-silkscreen mono">RF-01 · СВЧ</span>
                     <span class="rf-led" aria-hidden="true"></span>
@@ -47,21 +77,7 @@ require SRC_ROOT . '/templates/header.php';
                         <span><?= e(count($longVideos)) ?> длинных роликов с описанием</span>
                     </span>
                 </span>
-                <span class="rf-parts" aria-hidden="true">
-                    <span class="rf-part">
-                        <svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="8.5" stroke="#c97e3f" stroke-width="5"/><circle cx="14" cy="14" r="8.5" stroke="#e8a35c" stroke-width="5" stroke-dasharray="3 5"/><path d="M14 5.5v17M5.5 14h17" stroke="#0a1420" stroke-width="1.4"/></svg>
-                        <span class="mono">TOROID</span>
-                    </span>
-                    <span class="rf-part">
-                        <svg viewBox="0 0 28 28" fill="none"><rect x="9" y="6" width="11" height="18" rx="2" fill="#17456e" stroke="#c8ccd2" stroke-width="1.4"/><ellipse cx="14.5" cy="6.5" rx="5.5" ry="2.4" fill="#c8ccd2"/><path d="M9 12h11" stroke="#e6edf3" stroke-width="2.4"/><path d="M14.5 16v4M12.5 18h4" stroke="#e6edf3" stroke-width="1.4"/></svg>
-                        <span class="mono">470µF</span>
-                    </span>
-                    <span class="rf-part">
-                        <svg viewBox="0 0 28 28" fill="none"><rect x="8" y="7" width="12" height="14" rx="1.5" fill="#101418" stroke="#8b98a9" stroke-width="1.2"/><path d="M8 10H4.5M8 14H4.5M8 18H4.5M20 10h3.5M20 14h3.5M20 18h3.5" stroke="#c8ccd2" stroke-width="1.6"/><circle cx="11.5" cy="10.5" r="1.3" fill="#d9a441"/></svg>
-                        <span class="mono">MMIC</span>
-                    </span>
-                </span>
-            </button>
+                </button>
 
             <button
                 class="hero-switch-btn hero-switch-btn--blog<?= $feedMode === 'blog' ? ' is-active' : '' ?>"
@@ -69,6 +85,38 @@ require SRC_ROOT . '/templates/header.php';
                 data-feed-switch="blog"
                 aria-pressed="<?= $feedMode === 'blog' ? 'true' : 'false' ?>"
             >
+                <svg class="rf-bg" viewBox="0 0 320 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                    <defs>
+                        <pattern id="vias-blog" width="14" height="12" patternUnits="userSpaceOnUse">
+                            <circle cx="7" cy="6" r="2.2" fill="#d9a441"/>
+                        </pattern>
+                    </defs>
+                    <path d="M68 14h38v12H80v12h26" fill="none" stroke="#d9a441" stroke-width="2" opacity="0.75"/>
+                    <circle cx="106" cy="38" r="3" fill="#d9a441"/>
+                    <path d="M286 30h-44v20" fill="none" stroke="#6fbf9a" stroke-width="1.6" opacity="0.55"/>
+                    <circle cx="242" cy="54" r="3" fill="#6fbf9a" opacity="0.7"/>
+                    <path d="M30 62v76" stroke="#6fbf9a" stroke-width="1.6" opacity="0.55"/>
+                    <path d="M18 138h284" stroke="#c97e3f" stroke-width="2.4" opacity="0.8"/>
+                    <path d="M38 138h16M94 138h18" stroke="#c8ccd2" stroke-width="2"/>
+                    <rect x="54" y="130" width="40" height="15" rx="7.5" fill="#c9a876" stroke="#8a6f47" stroke-width="1.2"/>
+                    <path d="M64 130v15M72 130v15M82 130v15" stroke="#8c2f26" stroke-width="2.6"/>
+                    <path d="M88 130v15" stroke="#d9a441" stroke-width="2"/>
+                    <circle cx="74" cy="138" r="3" fill="#d9a441"/>
+                    <rect x="132" y="116" width="26" height="19" rx="1.5" fill="#101418" stroke="#8b98a9" stroke-width="1.2"/>
+                    <path d="M139 135v6M145 135v6M151 135v6" stroke="#c8ccd2" stroke-width="1.8"/>
+                    <circle cx="139" cy="138" r="2.4" fill="#d9a441"/>
+                    <circle cx="145" cy="138" r="2.4" fill="#d9a441"/>
+                    <circle cx="151" cy="138" r="2.4" fill="#d9a441"/>
+                    <circle cx="137" cy="121" r="1.4" fill="#d9a441"/>
+                    <path d="M224 138v-12a10 10 0 0 1 20 0v12Z" fill="#7a1d16" stroke="#ff8a75" stroke-width="1.3"/>
+                    <path d="M228 126c1-3.4 2.8-4.8 5.5-5" stroke="#ffb59d" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M220 138h28" stroke="#c8ccd2" stroke-width="1.8"/>
+                    <circle cx="234" cy="138" r="2.8" fill="#d9a441"/>
+                    <text x="74" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#d8f3e5" opacity="0.72">R · 10K</text>
+                    <text x="145" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#d8f3e5" opacity="0.72">SOT-23</text>
+                    <text x="234" y="164" text-anchor="middle" font-family="monospace" font-size="8.5" letter-spacing="1.5" fill="#d8f3e5" opacity="0.72">LED</text>
+                    <rect x="0" y="174" width="320" height="12" fill="url(#vias-blog)" opacity="0.5"/>
+                </svg>
                 <span class="rf-top">
                     <span class="rf-silkscreen mono">MOD-02 · LOG</span>
                     <span class="rf-led" aria-hidden="true"></span>
@@ -80,21 +128,7 @@ require SRC_ROOT . '/templates/header.php';
                         <span><?= e(count($allPosts)) ?> записей из Telegram</span>
                     </span>
                 </span>
-                <span class="rf-parts" aria-hidden="true">
-                    <span class="rf-part">
-                        <svg viewBox="0 0 36 28" fill="none"><path d="M2 14h6M28 14h6" stroke="#c8ccd2" stroke-width="1.6"/><rect x="8" y="9" width="20" height="10" rx="5" fill="#c9a876" stroke="#8a6f47" stroke-width="1.2"/><path d="M13 9v10M18 9v10M24 9v10" stroke="#8c2f26" stroke-width="2.6"/><path d="M26.5 9v10" stroke="#d9a441" stroke-width="2"/></svg>
-                        <span class="mono">R · 10K</span>
-                    </span>
-                    <span class="rf-part">
-                        <svg viewBox="0 0 28 28" fill="none"><rect x="8" y="9" width="12" height="11" rx="1.5" fill="#101418" stroke="#8b98a9" stroke-width="1.2"/><path d="M11 20v4M14 20v4.5M17 20v4" stroke="#c8ccd2" stroke-width="1.8"/><circle cx="11" cy="12.5" r="1.2" fill="#d9a441"/></svg>
-                        <span class="mono">SOT-23</span>
-                    </span>
-                    <span class="rf-part">
-                        <svg viewBox="0 0 28 28" fill="none"><path d="M9 24v-8a5 5 0 0 1 10 0v8Z" fill="#7a1d16" stroke="#ff8a75" stroke-width="1.3"/><path d="M7 24h14" stroke="#c8ccd2" stroke-width="1.8"/><path d="M11 12.5c.8-2 2.1-2.8 3.5-2.8" stroke="#ffb59d" stroke-width="1.5" stroke-linecap="round"/></svg>
-                        <span class="mono">LED</span>
-                    </span>
-                </span>
-            </button>
+                </button>
         </div>
     </div>
 </section>
