@@ -9,11 +9,9 @@ $profile = data_load('profile');
 $links = data_load('links');
 $posts = data_load('posts');
 $videos = data_load('videos');
-$projects = data_load('projects');
 
 $longVideos = long_videos($videos['items'] ?? []);
-$projectItems = $projects['items'] ?? [];
-$subscribers = (int) ($profile['stats']['subscribers'] ?? 0);
+$postItems = $posts['items'] ?? [];
 $avatar = avatar_path($profile['avatar'] ?? null);
 
 $linkById = [];
@@ -24,98 +22,132 @@ foreach ($links['items'] ?? [] as $item) {
 $telegramUrl = $linkById['telegram']['url'] ?? 'https://t.me/engeneer_13';
 $youtubeUrl = $linkById['youtube']['url'] ?? 'https://www.youtube.com/@german.chanel';
 
+// Свежие фото из ленты канала — для мультимедиа-блока.
+$gallery = [];
+foreach ($postItems as $post) {
+    foreach ($post['photos'] ?? [] as $photo) {
+        $gallery[] = ['src' => $photo, 'url' => $post['url'] ?? $telegramUrl];
+        if (count($gallery) >= 6) {
+            break 2;
+        }
+    }
+}
+
 $pageTitle = 'О проекте — ' . ($profile['name'] ?? 'Олег Герман');
-$pageDescription = 'Олег Герман — инженер-разработчик. Разработки, оборудование и процесс в Telegram и на YouTube, собранные на одном сайте.';
+$pageDescription = 'Личный блог инженера Олега Германа: разработки, оборудование, ремонт и измерения — в Telegram и на YouTube.';
 $active = '/about.php';
+$extraCss = ['/assets/css/about.css'];
 
 require SRC_ROOT . '/templates/header.php';
 ?>
 
-<section class="page-head">
+<section class="page-head about-head">
     <div class="container">
         <p class="eyebrow mono">О проекте</p>
-        <h1><?= e($profile['name'] ?? 'Олег Герман') ?></h1>
+        <h1>Личный блог инженера</h1>
         <p class="page-lead">
-            Инженер-разработчик. Показываю разработки, оборудование и процесс:
-            в Telegram — заметки и материалы, на YouTube — длинные видео и разборы.
+            Здесь я показываю свою работу так, как она есть: платы, приборы, ремонт
+            и полевые испытания. Без презентаций и рекламных обещаний.
         </p>
-        <div class="page-meta mono">
-            <span><?= e(number_format($subscribers, 0, '.', ' ')) ?> подписчиков в Telegram</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span><?= e(count($longVideos)) ?> длинных видео</span>
-            <span class="dot-sep" aria-hidden="true">·</span>
-            <span><?= e(count($projectItems)) ?> работ в подборке</span>
-        </div>
     </div>
 </section>
 
 <section class="section section-tight">
-    <div class="container about-grid">
-        <div class="about-copy">
-            <h2>Показываю дело, а не обещания</h2>
+    <div class="container about-story">
+        <div class="about-story-text">
+            <h2>Привет! Меня зовут Олег</h2>
             <p>
-                Этот сайт собирает в одном месте то, что уже живёт в канале «Engineer»
-                и на YouTube «Олег German»: разработки, оборудование, документацию,
-                ремонт и полевые проверки. Без воды и маркетингового пафоса —
-                только то, что можно проверить руками.
+                Я инженер-разработчик, и этот сайт — мой личный блог. В Telegram-канале
+                «Engineer» я делюсь разработками и оборудованием: фото с рабочего стола,
+                схемы, документация и материалы, которые обычно остаются «за кадром».
+                На YouTube-канале «Олег German» выходят длинные видео — разборы,
+                ремонт и измерения показываю целиком, с ошибками и переделками.
             </p>
             <p>
-                Главная страница — живой поток: свежие новости из Telegram, длинные видео
-                без Shorts и подборка работ. Подробные ленты лежат на отдельных страницах,
-                а связаться проще всего через телеграм-группу.
+                Темы канала самые разные: навигация и GPS на кораблях серии s70/80,
+                блоки питания Б5-43А и их пульсации, модули Tektronix 7000-й серии,
+                векторный анализатор NanoVNA, SDR-приёмники и ремонт частотомера.
+                Если тема отзывается — заходите на каналы: в телеграм-группе можно
+                задать вопрос, а в канале лежат все материалы и документы.
             </p>
             <p>
-                Технически сайт намеренно простой: PHP, JSON вместо базы данных
-                и Python-скрипты синхронизации. Никаких API-ключей и лишних зависимостей —
-                страницу можно собрать и перенести копированием папки.
+                Сайт собирает всё в одном месте: свежие записи из Telegram, длинные видео
+                без Shorts и подборку работ. Контент подтягивается автоматически,
+                поэтому здесь всегда то, что вышло последним.
             </p>
 
-            <div class="hero-actions" style="margin-top: 24px;">
-                <a class="btn btn-primary" href="/#feed">Смотреть поток</a>
-                <a class="btn btn-ghost" href="/contacts.php">Контакты</a>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="<?= e($telegramUrl) ?>" target="_blank" rel="noopener">
+                    Telegram-канал
+                </a>
+                <a class="btn btn-ghost" href="<?= e($linkById['telegram-group']['url'] ?? $telegramUrl) ?>" target="_blank" rel="noopener">
+                    Телеграм-группа
+                </a>
+                <a class="btn btn-ghost" href="<?= e($youtubeUrl) ?>" target="_blank" rel="noopener">
+                    YouTube
+                </a>
             </div>
         </div>
 
-        <ul class="fact-list">
+        <figure class="about-portrait">
             <?php if ($avatar !== null): ?>
-                <li>
-                    <span class="fact-label mono">Фото</span>
-                    <span class="fact-value">
-                        <img src="<?= e($avatar) ?>" alt="<?= e($profile['name'] ?? 'Олег Герман') ?>" width="54" height="54" style="border-radius: 50%; vertical-align: middle; margin-right: 8px;">
-                        <?= e($profile['name'] ?? 'Олег Герман') ?>
-                    </span>
-                </li>
+                <img src="<?= e($avatar) ?>" alt="<?= e($profile['name'] ?? 'Олег Герман') ?>" width="520" height="520">
+            <?php else: ?>
+                <span class="about-portrait-fallback"><?= e(initials($profile['name'] ?? 'Олег Герман')) ?></span>
             <?php endif; ?>
-            <li>
-                <span class="fact-label mono">Роль</span>
-                <span class="fact-value"><?= e($profile['role'] ?? '') ?></span>
-            </li>
-            <li>
-                <span class="fact-label mono">Канал</span>
-                <span class="fact-value">Telegram «Engineer»</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Видео</span>
-                <span class="fact-value">YouTube «Олег German»</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Тематика</span>
-                <span class="fact-value">Разработки и оборудование</span>
-            </li>
-            <li>
-                <span class="fact-label mono">Поток</span>
-                <span class="fact-value">Новости · видео · работы</span>
-            </li>
-        </ul>
+            <figcaption class="mono">Олег Герман · @engeneer_13</figcaption>
+        </figure>
     </div>
 </section>
 
+<?php if (!empty($gallery)): ?>
 <section class="section section-tight">
     <div class="container">
         <div class="section-head">
             <div>
+                <p class="eyebrow mono">Фото</p>
+                <h2>С рабочего стола</h2>
+            </div>
+            <a class="section-link" href="/blog.php">Все записи <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="about-gallery">
+            <?php foreach ($gallery as $item): ?>
+                <a class="about-gallery-item" href="<?= e($item['url']) ?>" target="_blank" rel="noopener" aria-label="Открыть пост в Telegram">
+                    <img src="<?= e($item['src']) ?>" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                </a>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<?php if (!empty($longVideos)): ?>
+<section class="section section-tight">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow mono">Видео</p>
+                <h2>Свежие разборы</h2>
+            </div>
+            <a class="section-link" href="/video.php">Все видео <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="grid grid-videos about-videos">
+            <?php foreach (array_slice($longVideos, 0, 3) as $video): ?>
+                <?php require SRC_ROOT . '/templates/video-card.php'; ?>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<section class="section section-tight about-channels">
+    <div class="container">
+        <div class="section-head">
+            <div>
                 <p class="eyebrow mono">Где следить</p>
-                <h2>Каналы</h2>
+                <h2>Каналы и группа</h2>
             </div>
         </div>
 

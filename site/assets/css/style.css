@@ -222,8 +222,8 @@ a:hover {
 .header-social--labeled::before {
     content: "";
     position: absolute;
-    top: 4px;
-    right: 5px;
+    top: 6px;
+    right: 11px;
     width: 5px;
     height: 5px;
     border-radius: 50%;
@@ -234,10 +234,10 @@ a:hover {
 .header-social--labeled::after {
     content: "";
     position: absolute;
-    top: 6px;
-    right: 7px;
-    width: 13px;
-    height: 7px;
+    top: 9px;
+    right: 13px;
+    width: 11px;
+    height: 6px;
     border-top: 1.5px solid rgba(255, 255, 255, 0.75);
     border-right: 1.5px solid rgba(255, 255, 255, 0.75);
     border-top-right-radius: 3px;

@@ -41,7 +41,7 @@ $avatar = avatar_path($profile['avatar'] ?? null);
             </span>
             <span class="brand-text">
                 <span class="brand-name"><?= e($profile['name'] ?? 'Олег Герман') ?></span>
-                <span class="brand-role"><?= e($profile['role'] ?? '') ?> · @engeneer_13</span>
+                <span class="brand-role"><?= e($profile['role'] ?? '') ?></span>
             </span>
         </a>
 
