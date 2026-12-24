@@ -1,18 +1,30 @@
 {
   "source": "https://www.youtube.com/@german.chanel/videos",
   "channel_id": "",
-  "updated": "2026-12-23T07:00:19+00:00",
+  "updated": "2026-12-24T10:06:44+00:00",
   "count": 90,
   "shorts_excluded": 0,
   "items": [
+    {
+      "id": "ZIvPmCPgpZI",
+      "url": "https://www.youtube.com/watch?v=ZIvPmCPgpZI",
+      "title": "Обзор Китайских БП Sekenow 30 В 10 А и 60 В 5 А.",
+      "date": "",
+      "published_text": "3 ч назад",
+      "duration": "1:28:24",
+      "views": "104",
+      "thumbnail": "https://i.ytimg.com/vi/ZIvPmCPgpZI/hq720_custom_3.jpg",
+      "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео обзор на Китайские блоки питания бюджетного сегмента Sekenow 30 В 10 А и 60 В 5 А. Как Вы уже догадались по названию феноменальных параметров тут нет, НО как БП которые не жалко куда не знай куда подключить вполне сойдет )) В общем скажу так что за 5 тыс руб в среднем по больнице вполне сносные, пульсации конечно великоваты, Но если опять же приложить руки то и их можно победить. Дата съемки 11 декабря 2026 г. ТТХ Выходное напряжение 0-30 В Выходной ток 0-10 А Входное напряжение 115В±10% - 230В±10% переключатель на задней стенке Выходная мощность 300 Вт Вспомогательные функции Output выход, OCP защита от короткого замыкания, Интерфейсы USB-C, USB-A Рабочая температура 0°С ~ 40°С Рабочая влажность меньше 80%RH Охлаждение Воздушное охлаждение с температурным контролем Размеры 190х90х145мм Вес 1200 гр Комплектация Блок питания, Кабель питания, Крокодилы Размеры и вес в упаковке 38х30х14 см, 1520 гр Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.faceb",
+      "is_short": false
+    },
     {
       "id": "u8aaVlzHmpo",
       "url": "https://www.youtube.com/watch?v=u8aaVlzHmpo",
       "title": "Обзор осциллографа ATTEN ADS1022c",
       "date": "",
-      "published_text": "1 дн. назад",
+      "published_text": "2 дн. назад",
       "duration": "1:15:47",
-      "views": "980",
+      "views": "1,1 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/u8aaVlzHmpo/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео обзор осциллографа прошлого по каления ATTEN ADS1022c. Как не странно прибор себя чувствует уверенно даже по прошествую стольких лет, так как функционал был определен еще в 90-е года для удобной эксплуатации , самое интересное что на плате располагается логотип всем нам известной фирмы Siglent. Качество исполнения довольно хорошее хоть это и бюджетный сегмент. Дата съемки 9 декабря 2026 г. ТТХ Полоса пропускания осциллографа: 25МГц Макс. частота дискретизации: в реальном времени 500МГц, в эквивалентном режиме 50ГГц Количество каналов: 2 Глубина памяти 4K, вертикальное разрешение 8бит. Режимы синхронизации по уровню, видео, ширине импульса, скорости нарастания, внешний позволяют наблюдать сигналы сложной формы Автоматические измерения 32 параметров, Фурье-анализ, встроенный частотомер Цифровые фильтры (НЧ, ВЧ, полосовой и режекторный) Режим покадровой регистрации осциллограмм (запись и воспроизведение до 2500 кадров) Интуитивно понятный пользовательский интерфейс, многоязычное меню дисплея, включая русский. Дисплей: 5.7\", цветной TFT 320 x 234 Интерфейсы: RS-232, USB device, USB host, Pass/Fail output",
       "is_short": false
@@ -22,7 +34,7 @@
       "url": "https://www.youtube.com/watch?v=zbWamReO1SY",
       "title": "Посылка от подписчика!",
       "date": "",
-      "published_text": "13 дн. назад",
+      "published_text": "2 нед. назад",
       "duration": "22:09",
       "views": "1,2 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/zbWamReO1SY/hq720.jpg",
@@ -108,7 +120,7 @@
       "date": "",
       "published_text": "4 мес. назад",
       "duration": "35:30",
-      "views": "461",
+      "views": "462",
       "thumbnail": "https://i.ytimg.com/vi/ihQIfeqwvmQ/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео приема на разные приемники, SDR SP1A, SDR Arinst V1D, Alinco 2000, AOR AR800. Как по моим ощущениям после обновления прошивки на Arinst V1D как то стало хуже (можите сравнить в видео за 2025 год). Лучше всего показывает себя SDR SP1A. Дата съемки 24 июня 2026 г. Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY...",
       "is_short": false
@@ -120,7 +132,7 @@
       "date": "",
       "published_text": "4 мес. назад",
       "duration": "17:15",
-      "views": "1,6 тыс.",
+      "views": "1,7 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/kNG8oreUTm0/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео ремонта повербанака ) от компании ALLPOWERS на 600 Вт R600. Основная часть ремонта была проведена 8-9 марта 2026, но концовка записи 27 июля 2026 года. Дата съемки 8-9 марта 2026 г. ТТХ https://allpowers.ru/informaciya/rukovodstvo-polzovatelya/rukovodstvo-polzovatelya-allpowers-r-600/ Инвертор переменного тока с чистой синусоидальной волной мощностью 600 Вт (пиковая мощность 1200 Вт); Емкость 299 Вт·ч; Максимальная мощность 400 Вт. Быстрая зарядка; Литий-железо-фосфатный аккумулятор с ресурсом более 3500 циклов до 80%; 8 выходов для одновременной зарядки нескольких устройств; Интеллектуальное управление и мониторинг в приложении ALLPOWERS; Максимальная потребляемая мощность солнечной энергии: 220 Вт; Легко носить с собой / Быстрая зарядка / Безопасный и надежный / Экономичный; Поддержка ИБП; ALLPOWERS R600 Portable Power Station, 299 Wh LiFePO4 Battery with 2 x 600 W (1200 W Peak) AC Output Solar Generator, 0-100% Quick Charge in 1 Hour for Garden Party Travel Camping Motorhome Emergency Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCo",
       "is_short": false
@@ -214,7 +226,7 @@
       "url": "https://www.youtube.com/watch?v=LzFul47_d4I",
       "title": "Обзор Китайского регулируемого блока питания БП DIAIARY 30 В 10 А",
       "date": "",
-      "published_text": "8 мес. назад",
+      "published_text": "9 мес. назад",
       "duration": "28:37",
       "views": "1 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/LzFul47_d4I/hq720.jpg",
@@ -226,7 +238,7 @@
       "url": "https://www.youtube.com/watch?v=Isl_w5wX6O4",
       "title": "Обзор Китайского регулируемого блока питания Wanptek KPS3020D",
       "date": "",
-      "published_text": "8 мес. назад",
+      "published_text": "9 мес. назад",
       "duration": "55:45",
       "views": "2,4 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/Isl_w5wX6O4/hq720.jpg",
@@ -264,7 +276,7 @@
       "date": "",
       "published_text": "9 мес. назад",
       "duration": "1:37:20",
-      "views": "835",
+      "views": "838",
       "thumbnail": "https://i.ytimg.com/vi/r4unr6c0Ngo/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - оживления осциллографа Tektronix TDS744A отправленного мне подписчиком! Надеюсь у Вас хватит терпения досмотреть до конца) Дата сьемки 18 февраля 2026 г. Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY...",
       "is_short": false
@@ -288,7 +300,7 @@
       "date": "",
       "published_text": "9 мес. назад",
       "duration": "8:48",
-      "views": "688",
+      "views": "690",
       "thumbnail": "https://i.ytimg.com/vi/FW1dxYvg74M/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео любезно предоставлено одним из моих подписчиков Игорем за что ему огромное спасибо! В видео показано сравнение технологии DPO и InstaVu. Дата сьемки 23 февраля 2026 г. ТТХ https://www.tek.com/en/datasheet/tds784d https://www.tek.com/en/datasheet/tds500c-tds700c-instavu-acquisition-oscilloscopes Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY...",
       "is_short": false
@@ -298,7 +310,7 @@
       "url": "https://www.youtube.com/watch?v=VSVdcBmt3Ms",
       "title": "Купил модули Tektronix у подписчика и еще мелочевку ...",
       "date": "",
-      "published_text": "9 мес. назад",
+      "published_text": "10 мес. назад",
       "duration": "8:42",
       "views": "1,1 тыс.",
       "thumbnail": "https://i.ytimg.com/vi/VSVdcBmt3Ms/hq720.jpg",
@@ -358,9 +370,9 @@
       "url": "https://www.youtube.com/watch?v=KvKGUfqxtKg",
       "title": "Нужен ли такой БП ? ( 120 В, 200 В, 300 В фикс. значения)",
       "date": "",
-      "published_text": "10 мес. назад",
+      "published_text": "10 месяцев назад",
       "duration": "54:42",
-      "views": "916",
+      "views": "917 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/KvKGUfqxtKg/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - с микро ремонтом блока питания купленного на Авито за 2500 руб. Дата сьемки 23 февраля 2026 г. ТТХ БП с фиксированными значениями в 120 В, 200 В, и 300 В. Все остальные параметры засекречены) Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY...",
       "is_short": false
@@ -384,7 +396,7 @@
       "date": "",
       "published_text": "10 месяцев назад",
       "duration": "42:00",
-      "views": "703 просмотра",
+      "views": "704 просмотра",
       "thumbnail": "https://i.ytimg.com/vi/5qdeO66Gde8/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - очередного ремонта осциллографа Lecroy DDA 3000. Проблема была не очевидна - Но очень интересная! Дата сьемки 4 декабря 2025г - 29 января 2026 г. ТТХ https://cdn.teledynelecroy.com/files/pdf/lecroy_dda5005_datasheet.pdf https://cdn.teledynelecroy.com/files/manuals/wm-om-e_rev_k.pdf Для связи - ShefS200@yandex.ru 🔵 Telegram канал: https://t.me/engeneer_13 🔵Чат в телеграмм https://t.me/+pmiv1EmCotU1MGYy 🔵Форум в Телеграмм https://t.me/+D-Qjj1F6K-M4MTky 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY...",
       "is_short": false
@@ -408,7 +420,7 @@
       "date": "",
       "published_text": "11 месяцев назад",
       "duration": "16:21",
-      "views": "664 просмотра",
+      "views": "665 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/q4S7pFS6Mhs/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - измерения пульсаций по напряжению источника питания Б5-45А. Дата сьемки 23 декабря 2025г . ТТХ Источник питания постоянного тока Б5-45А предназначен для стабилизации постоянного напряжения или тока в зависимости от установленного режима. Переход из одного режима стабилизации в другой в Б5-45А происходит автоматически. На передней панели под шлиц выведен потенциометр для установки ограничения выходного напряжения. В приборе Б5-45А обеспечивается установка выходного напряжения и тока внешним аналоговым напряжением отрицательной полярности. Стабилизация выходных напряжений и токов в приборе Б5-45А осуществляется линейным регулятором. Установка напряжения или тока осуществляется с передней панели двухоборотным потенциометром с высокой разрешающей способностью и контролируется встроенным цифровым вольтметром. Производитель: Завод Измеритель (Чапич) Страна происхождения: Армения Модель: Б5-45 (с буковй А с 1989) Серийное производство: 1977 г. – 1994 г. Гарантия: 12 месяцев Технические условия (ТУ): ЕЭ3.233.219 ТУ Госреестр СИ: 5965-77 Межповерочный интервал (МПИ): 1 год Тип: источник постоянного тока Нап",
       "is_short": false
@@ -466,7 +478,7 @@
       "url": "https://www.youtube.com/watch?v=rkBLJBzXlqg",
       "title": "Tektronix  TDS8000 Часть 1.",
       "date": "",
-      "published_text": "11 месяцев назад",
+      "published_text": "1 год назад",
       "duration": "2:24:46",
       "views": "2,4 тыс. просмотров",
       "thumbnail": "https://i.ytimg.com/vi/rkBLJBzXlqg/hq720.jpg",
@@ -528,7 +540,7 @@
       "date": "",
       "published_text": "1 год назад",
       "duration": "1:01",
-      "views": "651 просмотр",
+      "views": "654 просмотра",
       "thumbnail": "https://i.ytimg.com/vi/jo3_uVb9gfk/hq720.jpg",
       "description": "Это конечно с включенным пред усилителем, Но все же это достойно!",
       "is_short": false
@@ -552,7 +564,7 @@
       "date": "",
       "published_text": "1 год назад",
       "duration": "4:50",
-      "views": "215 просмотров",
+      "views": "216 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/UIwTJMfXqP8/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - разработка и изготовление ионизаторов. В далеком 2019 году у друга появилась одна идея и для ее реализации необходимо было сделать несколько управляемых ионизаторов воздуха, чем я в последствии и занялся! Дата сьемки с апреля 2019 по июнь 2029 года. Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
       "is_short": false
@@ -732,7 +744,7 @@
       "date": "",
       "published_text": "1 год назад",
       "duration": "1:03:24",
-      "views": "879 просмотров",
+      "views": "880 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/2hmcXlZgzME/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - обзор мультиметра Advantest R6441B. Дата сьемки 20 мая 2025 . ТТХ Advantest R6441B 4.5 Digit Digital Multimeter with Frequency Measurements and other Multimeters - 4.5 Digits for sale at Test Equipment Center. Advantest R6441B products for sale at Test Equipment Center are thoroughly tested, and receive electrical and cosmetic reconditioning as needed prior to sale. All products include a 90 day warranty from Test Equipment Center to ensure your complete satisfaction. We Buy Test Equipment! Sell your surplus Advantest R6441B and other surplus equipment to Test Equipment Center. View our purchase program options HERE. Test Equipment Center sells used Multimeters - 4.5 Digits and Meters from Advantest and many other test equipment manufacturers. Request a Quotation for the Advantest R6441B from Test Equipment Center now! R6441B: Multi-functional DMM with Frequency Measurements. Maximum Display of 199999 (with a Sampling Rate of 2.5 Times/Second) and Maximum Sampling Rate of 80 Times/Second (with Maximum Display of 1999) AC + DC Measurement Standard RS-232C Interface and Optional GPIB Interface and BC",
       "is_short": false
@@ -792,7 +804,7 @@
       "date": "",
       "published_text": "1 год назад",
       "duration": "8:18",
-      "views": "572 просмотра",
+      "views": "573 просмотра",
       "thumbnail": "https://i.ytimg.com/vi/wh8vj4iqCVk/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео, то ли это ремонт то ли это плановое тех.обслуживание ? Что это было ..... Дата сьемки с 1 маяя 2024. ТТХ https://testequipmentconnection.com/specs/DDA_Datasheet.pdf Bandwidth: 3.0 GHz Leading Features 3 GHz bandwidth 10 GS/s sample rate/channel 20 GS/s dual-channel mode Up to 100 Mpts in dual-channel mode 3 or 5 GHz trigger bandwidth Intuitive front panel and touch screen interface Zoom and Multi-Zoom on disk sectors One-button access to Read Channel Emulation, Servo Analysis, and Disk Triggers Head Equalization, Channel Emulation, and SAM Histograms Segmented Memory for sector-by-sector parametric analysis Built-in PWxx, amplitude, pulse shape, and ACSN parametric measurements Customizable with MATLAB, Visual Basic, or Excel scripts Flexible connectivity to networks, peripherals with 100Base-T Ethernet, and USB Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
       "is_short": false
@@ -1032,7 +1044,7 @@
       "date": "",
       "published_text": "2 года назад",
       "duration": "49:10",
-      "views": "841 просмотр",
+      "views": "840 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/GMwUEV6P01I/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - Обзор частотомер Rohde Schwarz HM8123 Дата сьемки 4 июля 2024 года. ТТХ https://rohdeschwarz.su/rohdeschwarz_hm8123-x.html https://rohdeschwarz.shop/upload/catalog/HM8123_X_2.pdf https://rohdeschwarz.shop/upload/catalog/HM8123_1.pdf Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
       "is_short": false
@@ -1056,7 +1068,7 @@
       "date": "",
       "published_text": "2 года назад",
       "duration": "14:11",
-      "views": "883 просмотра",
+      "views": "885 просмотров",
       "thumbnail": "https://i.ytimg.com/vi/yFPJaN7iJUk/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - по установке 4-х мониторов для комфортной работы. Дата сьемки январь2024 года. Мониторы Acer K243Y ПК Xeon 2697v3 DDR4 ECC REG 32Gb SSD - 256 Gb HDD - 4 Tb RX580 Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
       "is_short": false
@@ -1071,18 +1083,6 @@
       "views": "1,3 тыс. просмотров",
       "thumbnail": "https://i.ytimg.com/vi/OwLT_vEMpWs/hq720.jpg",
       "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - сборки ПК на все любимых зеонах..... Дата сьемки апрель 2023 - 24 июня 2024 года. Xeon e5 2699 v3 - 2 шт DDR4 ECC REG 256 Гб - оперативной памяти. 1,5 ТБ -SSD 10 ТБ - HDD 1200 - Вт - БП Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
-      "is_short": false
-    },
-    {
-      "id": "3qb94MYNuGY",
-      "url": "https://www.youtube.com/watch?v=3qb94MYNuGY",
-      "title": "Распаковка Китайского БП TDP6230 60",
-      "date": "",
-      "published_text": "2 года назад",
-      "duration": "23:55",
-      "views": "987 просмотров",
-      "thumbnail": "https://i.ytimg.com/vi/3qb94MYNuGY/hq720.jpg",
-      "description": "Добрый день Уважаемые подписчики и гости канала! Представляю Вашему вниманию видео - распаковка Китайского БП TDP6230 60 Дата сьемки 7 июня 2024 года. Для связи - ShefS200@yandex.ru 🔵ГРУППА - facebook https://www.facebook.com/groups/44588... 🔵instagram https://www.instagram.com/p/CXL4ZfrIY... 🔵 Telegram канал: https://t.me/engeneer_13",
       "is_short": false
     }
   ]
